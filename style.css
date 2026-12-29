@@ -105,6 +105,13 @@ input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:6px 12px;bo
 .join ul{margin:16px 0 26px;padding-left:1.2em}.join p{margin-top:12px}
 .join h3+p{margin:6px 0 28px}
 .join h2+h3{margin-top:24px}.join h3+p+ul{margin-top:-14px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0 30px}
+.roles section{border:1.5px solid var(--deep);border-radius:4px;padding:18px 20px 20px}
+.roles h4{margin:0;font-size:19px;line-height:1.4}
+.roles small{font-size:14px;font-weight:500;color:var(--soft);margin-left:4px}
+.roles p{margin-top:6px;font-size:16px}
+.roles .must{color:var(--accent);font-weight:700}
+@media(max-width:560px){.roles{grid-template-columns:minmax(0,1fr)}}
 .mail{display:inline-block;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:4px;overflow-wrap:anywhere}
 .mail:hover{background:var(--ink)}
 footer{background:var(--ink);color:#fff;padding:36px max(5vw,16px,calc((100vw - 1240px)/2))}
