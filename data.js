@@ -55,6 +55,7 @@ const LAB = {
       topics: ["msc"], art: "msc", image: "" }
   ],
 
+  boldAuthors: ["Yoo KH", "Ju HY", "Hyun JK"], // 논문 저자 중 굵게 표시할 이름
   pubNote: { ko: "유건희 교수의 주요 논문과 주희영 교수의 논문입니다. 병원에 등록된 논문 목록은 {links}에서 볼 수 있습니다. 서지 정보 출처: PubMed",
              en: "Selected papers by Prof. Yoo and papers by Prof. Ju. Papers registered with the hospital are listed on ScholarWorks: {links}. Bibliographic data: PubMed" },
 

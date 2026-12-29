@@ -120,7 +120,7 @@ function papers() {
   const shown = hit.slice(0, view.n);
   $("papers").replaceChildren(...[...new Set(shown.map(p => p.year))].map(y => el("section", { className: "yeargroup" }, el("h3", {}, String(y)),
     el("div", {}, ...shown.filter(p => p.year === y).map(p => el("article", { className: "paper" }, el("b", { lang: "en" }, p.title),
-      el("p", {}, p.authors), el("p", { className: "venue" }, `${p.journal}, ${p.year}`),
+      el("p", {}, ...p.authors.split(", ").flatMap((a, i) => [i ? ", " : "", LAB.boldAuthors.includes(a) ? el("strong", {}, a) : a])), el("p", { className: "venue" }, `${p.journal}, ${p.year}`),
       el("p", { className: "links" }, el("a", { href: "https://doi.org/" + p.doi }, "DOI"), el("a", { href: `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/` }, "PubMed"),
         p.pdf ? el("a", { href: p.pdf }, "PDF") : LAB.draft ? el("span", { className: "none" }, L("PDF 없음", "No PDF")) : "")))))));
   $("more").hidden = hit.length <= view.n;

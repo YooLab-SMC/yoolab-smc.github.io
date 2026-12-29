@@ -81,6 +81,7 @@ input,select,textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;
 .paper+.paper{border-top:1px solid var(--line)}
 .paper b{display:block;line-height:1.5;font-weight:600;word-break:normal}
 .paper p{margin-top:4px;font-size:15px;line-height:1.6;color:var(--slate)}
+.paper strong{color:var(--navy);font-weight:700}
 .paper p.venue{color:var(--ink);font-weight:500}
 .paper .links{display:flex;gap:16px}
 .paper p.links{margin-top:8px}
