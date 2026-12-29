@@ -54,11 +54,6 @@ main>section:not(.hero){padding-block:88px}
 .tags{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:26px;max-width:500px}
 .tags a{display:block;padding:4px 0;color:#dce5ef;font-size:16px;text-decoration-color:#6b809b;text-underline-offset:6px}
 .tags a:hover{color:#fff;text-decoration-color:#fff}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.hero .btn{border-color:#fff;color:#fff;background:var(--navy)}
-.hero .btn.solid{background:#fff;color:var(--navy)}
-.hero .btn:hover{background:var(--navy2)}
-.hero .btn.solid:hover{background:#dfe6ee}
 
 /* 연구 분야 */
 .tracks{display:grid;grid-template-columns:1fr 1fr;gap:56px 40px;margin-top:40px}
