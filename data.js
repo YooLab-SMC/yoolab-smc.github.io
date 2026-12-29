@@ -26,32 +26,32 @@ const LAB = {
   },
 
   /* ── 연구 분야 ─────────────────────────────────
-     image: 대표 이미지 파일(21:9 가로 사진, 예: "images/msc.jpg"). ""이면 세포 그림이 대신 나옵니다. */
+     image: 대표 이미지 파일(21:9 가로 사진, 예: "images/msc.jpg"). ""이면 간단한 세포 그림이 대신 나옵니다. */
   tracks: [
     { name: { ko: "소아 백혈병·혈액질환", en: "Pediatric leukemia and blood disorders" },
       question: { ko: "유전자 변화와 치료 반응에 따라 재발률과 생존율이 얼마나 다른가?",
                   en: "How do relapse and survival differ by genetic changes and treatment response?" },
       methods: { ko: "차세대염기서열분석, 미세잔존질환 검사, 단일기관·다기관 치료 성적 분석",
                  en: "Next-generation sequencing, measurable residual disease testing, single- and multicenter outcome studies" },
-      topics: ["leukemia"], art: "cancer", image: "" },
+      topics: ["leukemia"], art: "cancer", image: "images/area-leukemia.svg" },
     { name: { ko: "조혈모세포이식", en: "Hematopoietic stem cell transplantation" },
       question: { ko: "이식 실패, 이식편대숙주병, 감염은 어떤 환자에게 많이 생기는가?",
                   en: "Which patients develop graft failure, graft-versus-host disease or infection?" },
       methods: { ko: "이식 환자 코호트, 국내 이식 등록자료 분석, 임상시험",
                  en: "Transplant cohorts, national registry analysis, clinical trials" },
-      topics: ["hsct"], art: "hsct", image: "" },
+      topics: ["hsct"], art: "hsct", image: "images/area-hsct.svg" },
     { name: { ko: "선천면역결핍과 면역질환", en: "Inborn errors of immunity and immune diseases" },
       question: { ko: "희귀 면역질환은 어떻게 진단하고, 이식 전처치는 어디까지 줄일 수 있는가?",
                   en: "How are rare immune diseases diagnosed, and how far can conditioning before transplant be reduced?" },
       methods: { ko: "유세포분석, 유전자 검사, 골수억제 전처치 없는 이식 등 치료 연구",
                  en: "Flow cytometry, genetic testing, studies of transplantation, including without myelosuppressive conditioning" },
-      topics: ["immune"], art: "immune", image: "" },
+      topics: ["immune"], art: "immune", image: "images/area-immune.svg" },
     { name: { ko: "중간엽줄기세포 치료", en: "Mesenchymal stem cell therapy" },
       question: { ko: "중간엽줄기세포를 미리 자극하면 면역 조절 효과가 커지는가? 어떤 면역질환에 쓸 수 있는가?",
                   en: "Does priming strengthen the immunomodulatory effect of mesenchymal stem cells, and which immune diseases can they treat?" },
       methods: { ko: "인터페론 감마 등 사이토카인 자극, 배양 조건 비교, 이식편대숙주병 등 마우스 모델",
                  en: "Priming with interferon-γ and other cytokines, comparison of culture conditions, mouse models including graft-versus-host disease" },
-      topics: ["msc"], art: "msc", image: "" }
+      topics: ["msc"], art: "msc", image: "images/area-msc.svg" }
   ],
 
   boldAuthors: ["Yoo KH", "Ju HY", "Hyun JK"], // 논문 저자 중 굵게 표시할 이름

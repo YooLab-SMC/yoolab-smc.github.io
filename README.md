@@ -6,6 +6,7 @@
 | 논문 | `papers.js` |
 | 사진 게시판 | `photos.js`, 사진은 `images/gallery/` |
 | 구성원 사진 | `images/` |
+| 연구 분야 그림 | `images/area-*.svg`, 연결은 `data.js`의 `image` |
 | 메뉴와 제목 | `index.html` (영어는 `data-en`) |
 | 색과 배치 | `style.css` |
 
