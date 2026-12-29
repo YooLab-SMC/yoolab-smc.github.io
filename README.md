@@ -5,6 +5,7 @@
 | 슬로건, 연구 분야, 구성원, 모집 상태, 주소 | `data.js` |
 | 논문 | `papers.js` |
 | 사진 게시판 | `photos.js`, 사진은 `images/gallery/` |
+| 영상과 참고문헌 | `videos.js`, 영상은 `videos/` (파일 하나에 25MB 이하) |
 | 구성원 사진 | `images/` |
 | 연구 분야 그림 | `images/area-*.svg`, 연결은 `data.js`의 `image` |
 | 메뉴와 제목 | `index.html` (영어는 `data-en`) |
