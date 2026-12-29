@@ -22,19 +22,18 @@ const LAB = {
     hsct:     { ko: "조혈모세포이식", en: "Stem cell transplantation" },
     immune:   { ko: "선천면역결핍·면역질환", en: "Inborn errors of immunity and immune diseases" },
     msc:      { ko: "중간엽줄기세포", en: "Mesenchymal stem cells" },
-    solid:    { ko: "신경모세포종·고형암", en: "Neuroblastoma and solid tumors" },
     other:    { ko: "기타", en: "Other", hero: false } // hero: false는 첫 화면에 나오지 않습니다
   },
 
   /* ── 연구 분야 ─────────────────────────────────
      image: 대표 이미지 파일(21:9 가로 사진, 예: "images/msc.jpg"). ""이면 세포 그림이 대신 나옵니다. */
   tracks: [
-    { name: { ko: "소아 백혈병·혈액질환과 고형암", en: "Pediatric leukemia, blood disorders and solid tumors" },
+    { name: { ko: "소아 백혈병·혈액질환", en: "Pediatric leukemia and blood disorders" },
       question: { ko: "유전자 변화와 치료 반응에 따라 재발률과 생존율이 얼마나 다른가?",
                   en: "How do relapse and survival differ by genetic changes and treatment response?" },
       methods: { ko: "차세대염기서열분석, 미세잔존질환 검사, 단일기관·다기관 치료 성적 분석",
                  en: "Next-generation sequencing, measurable residual disease testing, single- and multicenter outcome studies" },
-      topics: ["leukemia", "solid"], art: "cancer", image: "" },
+      topics: ["leukemia"], art: "cancer", image: "" },
     { name: { ko: "조혈모세포이식", en: "Hematopoietic stem cell transplantation" },
       question: { ko: "이식 실패, 이식편대숙주병, 감염은 어떤 환자에게 많이 생기는가?",
                   en: "Which patients develop graft failure, graft-versus-host disease or infection?" },
