@@ -116,7 +116,7 @@ const LAB = {
   }, {
     name: { ko: "현주경", en: "Ju Kyung Hyun, MD, MS" },
     role: { ko: "입원전담교수 · Ju Kyung Hyun, MD, MS", en: "Hospitalist" },
-    email: "",
+    email: "grapehjk@hanmail.net",
     photo: "images/hyun-jukyung.jpg",
     bio: { ko: "혈액종양병동 입원전담교수로 소아암 환자를 진료합니다.",
            en: "Professor Hyun is a hospitalist in the hematology-oncology ward and treats children with cancer." },
