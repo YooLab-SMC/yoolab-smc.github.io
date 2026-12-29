@@ -4,133 +4,149 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoo Lab | 소아혈액종양·면역질환 연구실</title>
-<meta name="description" content="삼성서울병원 소아청소년과, 성균관대학교 융합의과학과 유건희 교수 연구실. 소아 백혈병, 조혈모세포이식, 면역질환, 중간엽줄기세포를 연구합니다.">
+<meta name="description" content="성균관대학교 삼성융합의과학원 융합의과학과, 삼성서울병원 소아청소년과 유건희 교수 연구실. 소아 백혈병, 조혈모세포이식, 면역질환, 중간엽줄기세포를 연구합니다.">
 <meta property="og:title" content="Yoo Lab">
 <meta property="og:description" content="소아 혈액암과 면역질환을 연구하는 유건희 교수 연구실">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%239db0e6'/%3E%3Ccircle cx='17' cy='15' r='10' fill='%234b2a7b'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0e2038">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230e2038'/%3E%3Ccircle cx='17' cy='15' r='9' fill='%239fb4cf'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
+<!-- 글자 옆 data-en 값은 영어 화면에 나오는 문구입니다. 연구실 내용은 data.js, 논문은 papers.js에서 고치세요. -->
+<a class="skip" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
 
-<header>
-  <a class="logo" href="#top">Yoo Lab</a>
-  <nav aria-label="주 메뉴">
-    <a href="#research">연구</a>
-    <a href="#papers">논문</a>
-    <a href="#people">구성원</a>
-    <a href="#join">지원·문의</a>
+<header class="top">
+  <a class="logo" href="#home">Yoo Lab</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav" data-en="Menu">메뉴</button>
+  <nav id="nav" aria-label="주 메뉴">
+    <a href="#research" data-en="Research">연구</a>
+    <a href="#publications" data-en="Publications">논문</a>
+    <a href="#projects" data-en="Projects">과제</a>
+    <a href="#people" data-en="People">구성원</a>
+    <a href="#news" data-en="News">소식</a>
+    <a href="#join" data-en="Join &amp; Contact">지원·문의</a>
   </nav>
+  <button id="lang" type="button"></button>
 </header>
 
 <main id="main">
-  <section class="hero" id="top">
-    <div class="intro">
-      <h1>소아혈액종양·면역질환 연구실</h1>
-      <p>소아 백혈병과 선천면역결핍 환자를 진료하면서 조혈모세포이식과 중간엽줄기세포 치료를 연구합니다.</p>
-      <p class="where">삼성서울병원 소아청소년과<br>성균관대학교 삼성융합의과학원 융합의과학과</p>
-      <div class="cell-note" aria-live="polite">
-        <h2 id="cell-name"></h2>
-        <p id="cell-text"></p>
-        <a id="cell-link" href="#papers"></a>
+  <section class="hero" id="home">
+    <svg id="field" viewBox="0 0 1400 760" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"></svg>
+    <div class="wrap">
+      <h1 id="lab-name"></h1>
+      <p class="slogan" id="slogan"></p>
+      <p class="where" id="affiliation"></p>
+      <ul class="tags" id="keywords"></ul>
+      <p class="cta">
+        <a class="btn solid" href="#join" data-en="Research positions">연구원 지원</a>
+        <a class="btn" href="#grad" data-en="Graduate study">대학원 문의</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap" id="research">
+    <h2 data-en="Research areas">연구 분야</h2>
+    <div class="tracks" id="tracks"></div>
+  </section>
+
+  <section class="wrap split" id="publications">
+    <div class="head">
+      <h2 data-en="Publications">논문</h2>
+      <p id="pub-note"></p>
+    </div>
+    <div>
+      <div class="tools">
+        <label><span data-en="Keyword">검색</span>
+          <input id="q" type="search" autocomplete="off"></label>
+        <label><span data-en="Topic">주제</span>
+          <select id="topic"></select></label>
+      </div>
+      <div class="years" id="years" role="group" aria-label="연도"></div>
+      <p id="count" aria-live="polite"></p>
+      <div id="papers"></div>
+      <button class="btn" id="more" type="button" data-en="Show more">더 보기</button>
+    </div>
+  </section>
+
+  <section class="tint" id="projects">
+    <div class="wrap">
+      <h2 data-en="Projects &amp; grants">연구 과제</h2>
+      <div class="body">
+        <h3 data-en="Current">진행 중</h3>
+        <div id="grants-current"></div>
+        <div class="studies" id="studies"></div>
+        <h3 data-en="Completed">완료</h3>
+        <div id="grants-done"></div>
       </div>
     </div>
-    <div class="smear">
-      <svg id="smear" viewBox="0 0 800 760" preserveAspectRatio="xMidYMid meet" role="group" aria-label="골수와 면역 세포를 그린 그림. 세포를 선택하면 관련 연구가 표시됩니다."></svg>
-      <p>연구에서 다루는 세포를 그린 개념도입니다. 세포를 누르면 설명이 나옵니다.</p>
-    </div>
   </section>
 
-  <section class="band" id="research">
-    <h2>연구 주제</h2>
-    <div id="topics"></div>
-    <div id="ongoing" hidden>
-      <h3>진행 중인 연구</h3>
-      <ul id="ongoing-list"></ul>
-    </div>
-  </section>
-
-  <section class="band deep">
-    <h2>인터페론 감마를 처리한 중간엽줄기세포의 면역억제 효과</h2>
-    <p class="lead">이식편대숙주병은 이식된 면역세포가 환자의 몸을 공격하는 합병증입니다. 인터페론 감마를 미리 처리한 중간엽줄기세포는 생쥐 모델에서 이 반응을 더 강하게 억제했습니다.</p>
-    <ol class="steps">
-      <li><b>IFN-γ 자극</b><span>주입 전 배양 단계에서 중간엽줄기세포에 처리</span></li>
-      <li><b>JAK–STAT1</b><span>세포 내 신호전달 경로 활성화</span></li>
-      <li><b>IDO 증가</b><span>면역을 억제하는 효소의 발현 증가</span></li>
-      <li><b>T세포 증식 억제</b><span>이식편대숙주병 생쥐의 증상 감소, 생존율 향상</span></li>
-    </ol>
-    <p class="source">Kim DS 외, EBioMedicine 2018. <a href="https://doi.org/10.1016/j.ebiom.2018.01.002">논문 보기</a></p>
-  </section>
-
-  <section class="band" id="papers">
-    <h2>논문</h2>
-    <p class="lead">주요 논문을 주제별로 정리했습니다. 삼성서울병원 ScholarWorks에는 2002~2026년 논문 229편이 등록되어 있습니다(2026년 12월 기준).</p>
-    <div class="tools">
-      <div id="filters" role="group" aria-label="주제별 보기"></div>
-      <label for="q">제목·저자·학술지 검색</label>
-      <input id="q" type="search" autocomplete="off">
-    </div>
-    <p id="count" aria-live="polite"></p>
-    <ol id="list"></ol>
-    <button id="more" type="button">더 보기</button>
-    <p class="source">서지 정보 출처: PubMed. 전체 목록은 <a href="https://scholarworks.samsunghospital.com:447/researcher/253a724b-80f9-4a02-aa59-0df9d16f15f4/item">ScholarWorks</a>와 <a href="https://orcid.org/0000-0002-5980-7912">ORCID</a>에서 볼 수 있습니다.</p>
-  </section>
-
-  <section class="band tint" id="people">
-    <h2>구성원</h2>
+  <section class="wrap" id="people">
+    <h2 data-en="People">구성원</h2>
     <div id="pi"></div>
     <div id="members"></div>
   </section>
 
-  <section class="band" id="news" hidden>
-    <h2>소식</h2>
-    <ul id="news-list"></ul>
+  <section class="tint" id="news">
+    <div class="wrap">
+      <h2 data-en="News &amp; seminars">소식과 세미나</h2>
+      <div class="newsgrid body">
+        <div><h3 data-en="News">소식</h3><ul id="news-list"></ul></div>
+        <div><h3 data-en="Seminars">세미나</h3><ul id="seminar-list"></ul></div>
+      </div>
+    </div>
   </section>
 
-  <section class="band join" id="join">
-    <div>
-      <h2>지원 및 문의</h2>
-      <h3>연구원 모집 분야</h3>
-      <div class="roles">
-        <section>
-          <h4>Wet Lab 연구원 <span class="state" data-role="wetlab"></span></h4>
-          <p>세포·분자 실험 등 실험실 연구를 담당합니다.</p>
-        </section>
-        <section>
-          <h4>CRC <small>임상연구코디네이터</small> <span class="state" data-role="crc"></span></h4>
-          <p>임상연구 진행을 담당합니다.</p>
-          <p class="must">간호사 등 의료인만 지원할 수 있습니다.</p>
-        </section>
+  <section class="wrap" id="join">
+    <h2 data-en="Join us &amp; contact">지원 및 문의</h2>
+    <div class="joingrid">
+      <div>
+        <h3 data-en="Open positions">연구원 모집</h3>
+        <div id="roles"></div>
+        <h3 data-en="How to apply">지원 절차</h3>
+        <ol class="steps" id="steps"></ol>
+        <div class="mail" id="recruit-mail"></div>
+        <h3 id="grad" data-en="Graduate study and collaboration">대학원 지원·공동연구</h3>
+        <p id="grad-text"></p>
+        <div class="mail" id="lab-mail"></div>
       </div>
-      <h3>연구원 지원 방법</h3>
-      <p>아래 내용을 <a id="recruit-mail"></a>으로 보내 주세요.</p>
-      <ul>
-        <li>이력서(연구·실험 경험 포함)</li>
-        <li>관심 있는 연구 주제</li>
-        <li>시작 가능 시기</li>
-      </ul>
-      <h3>대학원 지원·공동연구</h3>
-      <p>대학원은 이력서와 희망 과정을, 공동연구는 제안하실 내용을 아래 주소로 보내 주세요.</p>
-      <a class="mail" id="mail"></a>
+      <form id="form">
+        <h3 data-en="Send a message">문의하기</h3>
+        <label><span data-en="Subject">문의 종류</span>
+          <select name="type" id="form-type"></select></label>
+        <label><span data-en="Name">이름</span>
+          <input name="name" required autocomplete="name"></label>
+        <label><span data-en="Message">내용</span>
+          <textarea name="body" rows="7" required></textarea></label>
+        <button class="btn solid" type="submit" data-en="Write email">메일 쓰기</button>
+        <p class="hint" id="form-hint" aria-live="polite" data-en="This opens your mail app. Check the message and send it from there.">메일 앱이 열립니다. 내용을 확인하고 보내 주세요.</p>
+      </form>
     </div>
-    <div>
-      <h3>찾아오시는 길</h3>
-      <p>서울특별시 강남구 일원로 81<br>삼성서울병원</p>
-      <h3>진료 예약</h3>
-      <p>진료 상담과 예약은 <a href="https://www.samsunghospital.com/m/smc/reservation/common/doctorProfile.do?DR_NO=444">삼성서울병원 홈페이지</a>를 이용해 주세요.</p>
+    <div class="place">
+      <div>
+        <h3 data-en="Location">찾아오시는 길</h3>
+        <p id="address"></p>
+        <p class="maplinks" id="maplinks"></p>
+        <h3 data-en="Patient appointments">진료 예약</h3>
+        <p><span data-en="Please book through the">진료 상담과 예약은</span> <a href="https://www.samsunghospital.com/m/smc/reservation/common/doctorProfile.do?DR_NO=444" data-en="Samsung Medical Center website.">삼성서울병원 홈페이지</a><span data-en="">를 이용해 주세요.</span></p>
+      </div>
+      <iframe id="map" loading="lazy" referrerpolicy="no-referrer" title="지도"></iframe>
     </div>
   </section>
 </main>
 
 <footer>
-  <b>Yoo Lab</b>
-  <p>Department of Pediatrics, Samsung Medical Center<br>Department of Health Sciences and Technology, SAIHST, Sungkyunkwan University</p>
+  <div class="wrap">
+    <b>Yoo Lab</b>
+    <p>Department of Health Sciences and Technology, SAIHST, Sungkyunkwan University<br>Department of Pediatrics, Samsung Medical Center</p>
+  </div>
 </footer>
 
 <script src="data.js"></script>
 <script src="papers.js"></script>
+<script src="cells.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

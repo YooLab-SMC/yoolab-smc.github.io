@@ -1,180 +1,183 @@
+/* 화면을 그리는 파일입니다. 내용은 data.js와 papers.js에서 고치세요. */
 {
 const $ = id => document.getElementById(id);
-const el = (tag, text, attrs = {}) => {
-  const n = document.createElement(tag);
-  if (text) n.textContent = text;
-  for (const k in attrs) n.setAttribute(k, attrs[k]);
-  return n;
+const el = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const k in props) k in e ? e[k] = props[k] : e.setAttribute(k, props[k]);
+  e.append(...kids.filter(k => k != null && k !== ""));
+  return e;
 };
-const topicName = Object.fromEntries(LAB.topics.map(t => [t.id, t.name]));
-const paperUrl = p => p.doi ? "https://doi.org/" + p.doi : "https://pubmed.ncbi.nlm.nih.gov/" + p.pmid + "/";
+let lang = "ko";
+try { if (localStorage.getItem("lang") === "en") lang = "en"; } catch {}
+const t = v => v == null ? "" : typeof v === "string" ? v : v[lang] ?? v.ko; // {ko, en} 또는 그냥 문자열
+const L = (ko, en) => lang === "en" ? en : ko;
+const todo = (ko, en) => LAB.draft ? el("span", { className: "todo" }, L(ko + " 입력 필요", en + " needed")) : "";
+const mailto = (to, subject, body) => `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-/* 논문 목록 */
-const PAGE = 8;
-let topic = "all", shown = PAGE;
-const filters = [["all", "전체"], ...LAB.topics.map(t => [t.id, t.name])];
-for (const [id, name] of filters) {
-  const b = el("button", name, { type: "button", "data-topic": id });
-  b.onclick = () => { topic = id; shown = PAGE; drawPapers(); };
-  $("filters").append(b);
-}
-// 다른 영역에서 주제로 바로 이동할 때는 검색어를 비웁니다.
-function setTopic(id) { topic = id; shown = PAGE; $("q").value = ""; drawPapers(); }
-function drawPapers() {
-  const q = $("q").value.trim().toLowerCase();
-  const hits = PAPERS.filter(p => (topic === "all" || p.topic === topic) &&
-    (!q || [p.title, p.authors, p.journal, p.year].join(" ").toLowerCase().includes(q)));
-  for (const b of $("filters").children) b.setAttribute("aria-pressed", b.dataset.topic === topic);
-  $("count").textContent = hits.length ? `${hits.length}편 중 ${Math.min(shown, hits.length)}편 표시` : "검색 결과가 없습니다.";
-  $("list").replaceChildren(...hits.slice(0, shown).map(p => {
-    const li = el("li"), box = el("div"), who = el("p");
-    box.append(el("a", p.title, { href: paperUrl(p) }), who);
-    p.authors.split(/(Yoo KH)/).forEach(s => who.append(s === "Yoo KH" ? el("b", s) : s));
-    who.append(" · " + p.journal);
-    li.append(el("time", String(p.year)), box);
-    return li;
+/* 바뀌지 않는 문구: HTML의 한국어 원문을 기억해 두고 data-en과 바꿔 끼웁니다 */
+const fixed = [...document.querySelectorAll("[data-en]")].map(e => [e, e.textContent]);
+
+$("field").innerHTML = CELLS.hero();
+const art = Object.fromEntries(LAB.tracks.map(r => [r.art, (CELLS.track[r.art] || CELLS.track.cancer)()]));
+
+function render() {
+  document.documentElement.lang = lang;
+  document.title = L("Yoo Lab | 소아혈액종양·면역질환 연구실", "Yoo Lab | Pediatric Hematology-Oncology and Immunology");
+  fixed.forEach(([e, ko]) => e.textContent = lang === "en" ? e.dataset.en : ko);
+  $("lang").textContent = L("English", "한국어");
+  $("lang").lang = L("en", "ko");
+
+  $("lab-name").textContent = t(LAB.name);
+  $("slogan").textContent = t(LAB.slogan);
+  $("affiliation").textContent = t(LAB.affiliation);
+  $("keywords").replaceChildren(...Object.keys(LAB.topics).map(id =>
+    el("li", {}, el("a", { href: "#publications", onclick: () => showTopic(id) }, t(LAB.topics[id])))));
+
+  $("tracks").replaceChildren(...LAB.tracks.map(r => {
+    let pic;
+    if (r.image) pic = el("img", { className: "pic", src: r.image, alt: "", loading: "lazy" });
+    else {
+      pic = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      pic.setAttribute("viewBox", "0 0 840 360"); pic.setAttribute("class", "pic"); pic.setAttribute("aria-hidden", "true");
+      pic.innerHTML = art[r.art];
+    }
+    return el("article", { className: "track" }, pic,
+      el("h3", {}, t(r.name)), el("p", { className: "ask" }, t(r.question)),
+      el("dl", {}, el("dt", {}, L("연구 방법", "Methods")), el("dd", {}, t(r.methods))),
+      el("button", { type: "button", onclick: () => { showTopic(r.topics.join("+")); $("publications").scrollIntoView(); } }, L("관련 논문 보기", "Related papers")));
   }));
-  $("more").hidden = hits.length <= shown;
+
+  const [before, after = ""] = t(LAB.pubNote).split("{link}");
+  $("pub-note").replaceChildren(before, el("a", { href: LAB.pis[0].links.find(l => l[0] === "ScholarWorks")?.[1] || "#people" }, "ScholarWorks"), after);
+  const options = [["", L("전체 주제", "All topics")], ...Object.entries(LAB.topics).map(([k, v]) => [k, t(v)])];
+  LAB.tracks.filter(r => r.topics.length > 1).forEach(r => options.push([r.topics.join("+"), t(r.name)]));
+  $("topic").replaceChildren(...options.map(([v, s]) => el("option", { value: v }, s)));
+  $("topic").value = view.topic;
+  $("q").placeholder = L("제목, 저자, 학술지", "Title, author or journal");
+  papers();
+
+  const grants = list => el("table", { className: "grants" },
+    el("thead", {}, el("tr", {}, ...[L("과제명", "Title"), L("지원기관", "Funder"), L("기간", "Period")].map(s => el("th", { scope: "col" }, s)))),
+    el("tbody", {}, ...list.map(g => el("tr", {},
+      el("td", {}, t(g.title) || todo("과제명", "Title"), g.note ? el("small", {}, t(g.note)) : ""),
+      el("td", {}, t(g.funder) || todo("지원기관", "Funder")),
+      el("td", {}, g.period || todo("기간", "Period"))))));
+  for (const [box, list] of [["grants-current", LAB.grants.current], ["grants-done", LAB.grants.completed]]) {
+    const member = list.filter(g => g.role === "member"), open = $(box).querySelector("details")?.open;
+    $(box).replaceChildren(grants(list.filter(g => g.role !== "member")));
+    if (member.length) $(box).append(el("details", { open: !!open }, el("summary", {}, L(`참여 과제 ${member.length}건`, `Participating (${member.length})`)), grants(member)));
+  }
+  $("studies").replaceChildren(...LAB.studies.map(s => el("div", {}, el("h4", {}, t(s.group)),
+    el("ul", {}, ...s.items.map(i => el("li", {}, t(i.text), i.review ? el("em", {}, L("심사 중", "Under review")) : ""))))));
+
+  $("pi").replaceChildren(...LAB.pis.map(p => el("div", { className: "pi" },
+    el("img", { src: p.photo, alt: t(p.name), width: 400, height: 500 }),
+    el("div", {}, el("h3", {}, t(p.name), el("small", {}, t(p.role))), el("p", { className: "bio" }, t(p.bio)),
+      el("p", {}, p.email ? el("a", { href: "mailto:" + p.email }, p.email) : todo("이메일", "Email")),
+      el("p", { className: "links" }, ...p.links.map(([s, u]) => el("a", { href: u }, s)))),
+    el("div", {}, ...p.history.flatMap(h => [el("h4", {}, t(h.title)),
+      el("dl", {}, ...h.items.flatMap(([d, s]) => [el("dt", {}, lang === "en" ? d.replace("현재", "present") : d), el("dd", {}, t(s))]))])))));
+  $("members").replaceChildren(...LAB.members.map(g => el("div", { className: "group" }, el("h3", {}, t(g.group)),
+    el("div", { className: "members" }, ...g.people.map(m => el("article", {},
+      m.photo ? el("img", { className: "face", src: m.photo, alt: t(m.name), loading: "lazy" }) : el("span", { className: "face" }),
+      el("h4", {}, t(m.name)), el("p", {}, t(m.role)), m.topic === null ? "" : el("p", { className: "does" }, t(m.topic) || todo("연구 주제", "Topic")),
+      el("p", {}, m.email ? el("a", { href: "mailto:" + m.email }, m.email) : todo("이메일", "Email"))))))));
+
+  const news = (list, none) => list.length
+    ? list.map(n => el("li", {}, el("time", {}, n.date), el("span", {}, n.type ? el("b", {}, t(n.type)) : "", n.link ? el("a", { href: n.link }, t(n.text)) : t(n.text))))
+    : [el("li", { className: "empty" }, none)];
+  $("news-list").replaceChildren(...news(LAB.news, L("소식이 없습니다.", "No news yet.")));
+  $("seminar-list").replaceChildren(...news(LAB.seminars, L("예정된 세미나가 없습니다.", "No seminars scheduled.")));
+
+  const j = LAB.join;
+  $("roles").replaceChildren(...j.roles.map(r => el("div", { className: "role" },
+    el("h4", {}, t(r.name), el("span", { className: r.open ? "open" : "" }, r.open ? L("모집 중", "Open") : L("모집 안 함", "Closed"))),
+    el("p", {}, t(r.text)))));
+  $("steps").replaceChildren(...j.steps.map(s => el("li", {}, t(s))));
+  $("grad-text").textContent = t(j.graduate);
+  mailRow($("recruit-mail"), LAB.recruitEmail); mailRow($("lab-mail"), LAB.email);
+  const chosen = $("form-type").value;
+  $("form-type").replaceChildren(...j.formTypes.map((f, i) => el("option", { value: i }, t(f.name))));
+  if (chosen) $("form-type").value = chosen;
+  $("nav").setAttribute("aria-label", L("주 메뉴", "Main menu"));
+  $("years").setAttribute("aria-label", L("연도", "Year"));
+
+  const a = LAB.address;
+  $("address").replaceChildren(t(a.street), el("br"), t(a.room) || todo("건물·호실", "Building and room"));
+  $("maplinks").replaceChildren(...a.maps.map(([s, u]) => el("a", { href: u }, t(s))));
+  const src = `https://www.google.com/maps?q=${encodeURIComponent(a.mapQuery)}&z=16&hl=${lang}&output=embed`;
+  if ($("map").src !== src) $("map").src = src;
+  $("map").title = L("삼성서울병원 지도", "Map of Samsung Medical Center");
 }
-$("q").oninput = () => { shown = PAGE; drawPapers(); };
+
+function mailRow(box, address) {
+  const b = el("button", { type: "button" }, L("이메일 복사", "Copy email")), said = el("span", { className: "sr", role: "status" });
+  b.onclick = async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(address); } catch {
+      const x = el("textarea", { value: address }); document.body.append(x); x.select();
+      ok = document.execCommand("copy"); x.remove(); b.focus();
+    }
+    said.textContent = b.textContent = ok ? L("복사했습니다", "Copied") : L("복사하지 못했습니다", "Could not copy");
+    setTimeout(() => { b.textContent = L("이메일 복사", "Copy email"); said.textContent = ""; }, 2000);
+  };
+  box.replaceChildren(el("a", { href: "mailto:" + address }, address), b, said);
+}
+
+/* 논문: 연도, 주제, 검색어 */
+const STEP = 12, view = { year: "", topic: "", q: "", n: STEP };
+const allYears = [...new Set(PAPERS.map(p => p.year))].sort((a, b) => b - a);
+function papers() {
+  const words = view.q.toLowerCase().split(/\s+/).filter(Boolean), topics = view.topic.split("+");
+  const hit = PAPERS.filter(p => (!view.year || p.year === view.year) && (!view.topic || topics.includes(p.topic)) &&
+    words.every(w => `${p.title} ${p.authors} ${p.journal} ${p.year} ${LAB.topics[p.topic]?.ko ?? ""} ${LAB.topics[p.topic]?.en ?? ""}`.toLowerCase().includes(w)));
+  $("years").replaceChildren(...["", ...allYears].map(y => el("button", { type: "button", "aria-pressed": String(view.year === y), "data-y": y,
+    onclick: () => { view.year = y; view.n = STEP; papers(); $("years").querySelector(`[data-y="${y}"]`).focus(); } }, y ? String(y) : L("전체", "All"))));
+  $("count").textContent = hit.length ? L(`${hit.length}편`, `${hit.length} paper${hit.length > 1 ? "s" : ""}`)
+    : L("검색 결과가 없습니다.", "No results.");
+  const shown = hit.slice(0, view.n);
+  $("papers").replaceChildren(...[...new Set(shown.map(p => p.year))].map(y => el("section", { className: "yeargroup" }, el("h3", {}, String(y)),
+    el("div", {}, ...shown.filter(p => p.year === y).map(p => el("article", { className: "paper" }, el("b", { lang: "en" }, p.title),
+      el("p", {}, p.authors), el("p", { className: "venue" }, `${p.journal}, ${p.year}`),
+      el("p", { className: "links" }, el("a", { href: "https://doi.org/" + p.doi }, "DOI"), el("a", { href: `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/` }, "PubMed"),
+        p.pdf ? el("a", { href: p.pdf }, "PDF") : LAB.draft ? el("span", { className: "none" }, L("PDF 없음", "No PDF")) : "")))))));
+  $("more").hidden = hit.length <= view.n;
+}
+function showTopic(id) { Object.assign(view, { topic: id, year: "", q: "", n: STEP }); $("topic").value = id; $("q").value = ""; papers(); }
+$("q").oninput = e => { view.q = e.target.value; view.n = STEP; papers(); };
+$("topic").onchange = e => { view.topic = e.target.value; view.n = STEP; papers(); };
 $("more").onclick = () => {
-  const at = shown; shown += 16; drawPapers();
-  $("list").children[at]?.querySelector("a").focus({ preventScroll: true });
+  const old = view.n; view.n += STEP; papers();
+  const next = document.querySelectorAll(".paper")[old]; next.tabIndex = -1; next.focus({ preventScroll: true });
 };
-drawPapers();
 
-/* 연구 주제 */
-for (const t of LAB.topics) {
-  const row = el("article", "", { class: "topic" }), side = el("div"), ul = el("ul");
-  for (const id of t.show) {
-    const p = PAPERS.find(x => x.pmid === id);
-    if (!p) continue;
-    const li = el("li");
-    li.append(el("a", p.title, { href: paperUrl(p) }), el("span", `${p.journal}, ${p.year}`));
-    ul.append(li);
+/* 문의: 서버 없이 방문자의 메일 앱을 엽니다 */
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const d = new FormData(e.target), f = LAB.join.formTypes[d.get("type")];
+  const to = f.to === "recruit" ? LAB.recruitEmail : LAB.email, subject = `[Yoo Lab] ${t(f.name)} - ${d.get("name")}`;
+  let url = mailto(to, subject, d.get("body")), copied = false;
+  if (url.length > 1900) { // 긴 주소는 메일 앱이 열리지 않을 수 있어 내용을 복사해 둡니다
+    try { await navigator.clipboard.writeText(d.get("body")); copied = true; } catch {}
+    if (copied) url = mailto(to, subject, "");
   }
-  const b = el("button", "관련 논문 전체 보기", { type: "button", "aria-label": t.name + " 논문 모두 보기" });
-  b.onclick = () => { setTopic(t.id); $("papers").scrollIntoView(); };
-  side.append(ul, b);
-  row.append(el("h3", t.name), el("p", t.text), side);
-  $("topics").append(row);
-}
-if (LAB.ongoing.length) {
-  $("ongoing").hidden = false;
-  LAB.ongoing.forEach(o => { const li = el("li", o.text); if (o.status) li.append(" ", el("span", o.status)); $("ongoing-list").append(li); });
-}
-
-/* 구성원 */
-{
-  const d = LAB.pi, box = el("div", "", { class: "pi" }), left = el("div"), right = el("div");
-  if (d.photo) left.append(el("img", "", { src: d.photo, alt: d.name + " 교수" }));
-  const h = el("h3", d.name); h.append(el("small", d.english));
-  const links = el("p", "", { class: "links" });
-  d.links.forEach(([t, u]) => links.append(el("a", t, { href: u })));
-  left.append(h, el("p", d.role), el("p", d.bio, { class: "bio" }), links);
-  for (const k in d.history) {
-    const dl = el("dl");
-    d.history[k].forEach(([when, what]) => { const r = el("div"); r.append(el("dt", when), el("dd", what)); dl.append(r); });
-    right.append(el("h4", k), dl);
-  }
-  box.append(left, right); $("pi").append(box);
-}
-if (!LAB.members.length) $("members").append(el("p", "연구원·학생 명단은 준비 중입니다."));
-for (const g of new Set(LAB.members.map(m => m.group))) {
-  const ul = el("ul");
-  LAB.members.filter(m => m.group === g).forEach(m => { const li = el("li"); li.append(el("b", m.name), el("span", m.note)); ul.append(li); });
-  $("members").append(el("h3", g), ul);
-}
-if (LAB.news.length) {
-  $("news").hidden = false;
-  LAB.news.forEach(n => { const li = el("li"); li.append(el("time", n.date), n.text); $("news-list").append(li); });
-}
-$("mail").textContent = LAB.email; $("mail").href = "mailto:" + LAB.email;
-$("recruit-mail").textContent = LAB.recruit.email; $("recruit-mail").href = "mailto:" + LAB.recruit.email;
-for (const s of document.querySelectorAll(".state")) {
-  const open = LAB.recruit[s.dataset.role];
-  s.textContent = open ? "모집 중" : "현재 모집하지 않음";
-  s.classList.toggle("open", open);
-}
-
-/* 골수 도말 그림 */
-let seed = 11;
-const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const blob = (x, y, r, wob = .06, n = 9) => { // 살짝 찌그러진 원
-  const pts = Array.from({ length: n }, (_, i) => {
-    const a = i / n * 6.2832, k = r * (1 + (rnd() - .5) * 2 * wob);
-    return [x + Math.cos(a) * k, y + Math.sin(a) * k];
-  });
-  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2].map(v => v.toFixed(1)).join(" ");
-  return "M" + mid(pts[n - 1], pts[0]) + pts.map((p, i) => `Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${mid(p, pts[(i + 1) % n])}`).join("") + "Z";
+  $("form-hint").textContent = copied
+    ? L(`내용이 길어 자동으로 복사했습니다. 메일 본문에 붙여 넣어 ${to}로 보내 주세요.`, `Your message is long, so it was copied. Paste it into the email. To: ${to}`)
+    : L(`메일 앱이 열리지 않으면 ${to}로 보내 주세요.`, `If your mail app does not open, write to ${to}.`);
+  location.href = url;
 };
-const path = (d, fill, more = "") => `<path d="${d}" fill="${fill}" ${more}/>`;
-const chromatin = (x, y, r, n) => Array.from({ length: n }, () => {
-  const a = rnd() * 6.28, k = Math.sqrt(rnd()) * r * .78;
-  return path(blob(x + Math.cos(a) * k, y + Math.sin(a) * k, r * (.09 + rnd() * .1), .3, 6), rnd() > .5 ? "#6d47a3" : "#3b1f66", 'opacity=".55"');
-}).join("");
-const round = (x, y, r, ratio, nucleoli) => {
-  const nx = x + r * .1, ny = y - r * .06, nr = r * ratio;
-  return path(blob(x, y, r), "url(#cyto)", 'stroke="#7387c9" stroke-width="1.5"') +
-    path(blob(nx, ny, nr), "url(#nuc)") + chromatin(nx, ny, nr, 16) +
-    Array.from({ length: nucleoli }, (_, i) => `<ellipse cx="${nx + (i - .5) * nr * .7}" cy="${ny + (i % 2 ? .25 : -.25) * nr}" rx="${nr * .17}" ry="${nr * .14}" fill="#b7a4e0"/>`).join("");
-};
-const neutrophil = (x, y, r) => {
-  let s = path(blob(x, y, r), "#f6cfd3", 'stroke="#d99aa8" stroke-width="1.5"');
-  for (let i = 0; i < 90; i++) { const a = rnd() * 6.28, k = Math.sqrt(rnd()) * r * .9; s += `<circle cx="${(x + Math.cos(a) * k).toFixed(1)}" cy="${(y + Math.sin(a) * k).toFixed(1)}" r="1.5" fill="#c77f9f"/>`; }
-  const lobes = [[-.42, -.2, .29], [-.08, -.45, .27], [.36, -.2, .3], [.2, .32, .29]];
-  s += `<path d="M${lobes.map(l => `${x + l[0] * r} ${y + l[1] * r}`).join("L")}" fill="none" stroke="#4b2a7b" stroke-width="7" stroke-linejoin="round"/>`;
-  return s + lobes.map(l => path(blob(x + l[0] * r, y + l[1] * r, l[2] * r, .1), "url(#nuc)") + chromatin(x + l[0] * r, y + l[1] * r, l[2] * r, 5)).join("");
-};
-const spindle = (x, y) => `<g transform="translate(${x} ${y}) rotate(-17) scale(.9)">
-  <path d="M-265 26C-190 14-140-6-86-34C-40-58 34-60 82-34C130-10 176-22 262-52C196-6 150 12 96 34C50 56-22 58-72 38C-128 16-184 26-265 26Z" fill="url(#cyto)" stroke="#7387c9" stroke-width="1.5"/>
-  <path d="M-200 21C-120 8-90 2-60-8M70 12C120 4 160-10 210-30M-60 28C-20 40 30 40 70 24" fill="none" stroke="#7d92d6" stroke-width="2" opacity=".7"/>
-  <ellipse cx="2" cy="-2" rx="54" ry="31" fill="url(#nuc)"/>${chromatin(2, -2, 32, 12)}
-  <ellipse cx="-16" cy="-6" rx="8" ry="6" fill="#b7a4e0"/><ellipse cx="22" cy="5" rx="7" ry="5" fill="#b7a4e0"/></g>`;
 
-/* 선택할 수 있는 세포: 위치와 차지하는 원(적혈구가 겹치지 않게) */
-const picks = {
-  hsc: { art: () => round(215, 190, 74, .74, 1), ring: '<circle class="ring" cx="215" cy="190" r="87"/>', label: [215, 302], keep: [[215, 190, 80], [215, 296, 34]] },
-  blast: { art: () => round(548, 150, 66, .86, 2) + round(650, 214, 62, .87, 2) + round(544, 268, 58, .86, 2), ring: '<ellipse class="ring" cx="588" cy="208" rx="146" ry="140"/>', label: [668, 312], keep: [[548, 150, 70], [650, 214, 66], [544, 268, 62], [668, 306, 42]] },
-  msc: { art: () => spindle(372, 450), ring: '<ellipse class="ring" cx="372" cy="446" rx="258" ry="74" transform="rotate(-17 372 446)"/>', label: [440, 522], keep: [[130, 510, 34], [190, 498, 40], [250, 484, 50], [310, 468, 62], [372, 450, 66], [440, 428, 60], [500, 400, 46], [560, 374, 40], [612, 350, 34], [400, 516, 34], [480, 516, 34]] },
-  neutrophil: { art: () => neutrophil(618, 552, 68), ring: '<circle class="ring" cx="618" cy="552" r="81"/>', label: [618, 656], keep: [[618, 552, 74], [618, 650, 32]] }
-};
-const keep = Object.values(picks).flatMap(p => p.keep);
-const red = [];
-for (let i = 0; i < 16000 && red.length < 620; i++) {
-  const c = [rnd() * 1900 - 550, rnd() * 1160 - 200, 27 + rnd() * 6];
-  if (keep.every(k => Math.hypot(k[0] - c[0], k[1] - c[1]) > k[2] + c[2] + 3) &&
-      red.every(k => Math.hypot(k[0] - c[0], k[1] - c[1]) > (k[2] + c[2]) * .94)) red.push(c);
-}
-let art = `<defs>
-  <radialGradient id="rbc"><stop offset="0" stop-color="#f7cfcd"/><stop offset=".35" stop-color="#efb0b2"/><stop offset=".78" stop-color="#e38d97"/><stop offset="1" stop-color="#d97f8c"/></radialGradient>
-  <radialGradient id="nuc" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#6f49a8"/><stop offset="1" stop-color="#43236f"/></radialGradient>
-  <radialGradient id="cyto" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#c3cff2"/><stop offset="1" stop-color="#8fa4e0"/></radialGradient>
-  </defs>` + red.map(c => path(blob(c[0], c[1], c[2], .05), "url(#rbc)")).join("");
-for (let i = 0; i < 90; i++) { // 혈소판
-  const x = rnd() * 1900 - 550, y = rnd() * 1160 - 200;
-  if (keep.every(k => Math.hypot(k[0] - x, k[1] - y) > k[2] + 10)) art += path(blob(x, y, 5 + rnd() * 4, .3, 6), "#9a6bb5");
-}
-for (const id in picks) {
-  const p = picks[id], c = LAB.cells[id];
-  art += `<g class="pick" data-cell="${id}" role="button" tabindex="0">${p.art()}${p.ring}<text x="${p.label[0]}" y="${p.label[1]}"></text></g>`;
-}
-$("smear").innerHTML = art;
+/* 언어, 메뉴 */
+$("lang").onclick = () => { lang = L("en", "ko"); try { localStorage.setItem("lang", lang); } catch {} render(); };
+const menu = open => { $("nav").classList.toggle("show", open); $("menu").setAttribute("aria-expanded", open); };
+$("menu").onclick = () => menu(!$("nav").classList.contains("show"));
+$("nav").onclick = e => { if (e.target.closest("a")) menu(false); };
+addEventListener("keydown", e => { if (e.key === "Escape" && $("nav").classList.contains("show")) { menu(false); $("menu").focus(); } });
+const seen = new IntersectionObserver(list => list.forEach(x => {
+  const a = document.querySelector(`#nav a[href="#${x.target.id}"]`);
+  if (a) x.isIntersecting ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+}), { rootMargin: "-40% 0px -59% 0px" });
+document.querySelectorAll("main>section").forEach(s => seen.observe(s));
 
-function pick(id) {
-  const c = LAB.cells[id];
-  document.querySelectorAll(".pick").forEach(g => g.setAttribute("aria-pressed", g.dataset.cell === id));
-  $("cell-name").textContent = c.name;
-  $("cell-text").textContent = c.text;
-  $("cell-link").textContent = topicName[c.topic] + " 논문 보기";
-  $("cell-link").onclick = () => setTopic(c.topic);
-}
-document.querySelectorAll(".pick").forEach(g => {
-  const id = g.dataset.cell;
-  g.setAttribute("aria-label", LAB.cells[id].name);
-  g.querySelector("text").textContent = LAB.cells[id].name;
-  g.addEventListener("click", () => pick(id));
-  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(id); } });
-});
-pick("hsc");
+render();
 }
