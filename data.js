@@ -2,7 +2,14 @@
    따옴표 " " 와 줄 끝의 쉼표 , 를 지우지 않도록 주의하세요. */
 
 const LAB = {
-  email: "hema2170@skku.edu",
+  email: "hema2170@skku.edu", // 대학원 지원·공동연구 문의
+
+  // 연구원 모집: 모집 중이면 true, 아니면 false로 적으세요.
+  recruit: {
+    email: "sklee22747@naver.com",
+    wetlab: true,
+    crc: false
+  },
 
   // 소식: 비어 있으면 소식 영역이 화면에 나오지 않습니다.
   // 예) { date: "2027-03-02", text: "석사과정 홍길동 학생이 합류했습니다." },

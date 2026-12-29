@@ -90,6 +90,12 @@ if (LAB.news.length) {
   LAB.news.forEach(n => { const li = el("li"); li.append(el("time", n.date), n.text); $("news-list").append(li); });
 }
 $("mail").textContent = LAB.email; $("mail").href = "mailto:" + LAB.email;
+$("recruit-mail").textContent = LAB.recruit.email; $("recruit-mail").href = "mailto:" + LAB.recruit.email;
+for (const s of document.querySelectorAll(".state")) {
+  const open = LAB.recruit[s.dataset.role];
+  s.textContent = open ? "모집 중" : "현재 모집하지 않음";
+  s.classList.toggle("open", open);
+}
 
 /* 골수 도말 그림 */
 let seed = 11;
