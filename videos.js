@@ -21,7 +21,7 @@ const VIDEOS = [
   },
   {
     file: "recruit.mp4", poster: "recruit.jpg", time: "1:15",
-    title: { ko: "대학원·연구원 지원자에게", en: "For prospective students and researchers" },
+    title: { ko: "우리의 연구는", en: "Our research" },
     text: { ko: "연구 주제와 그 연구가 환자에게 어떤 의미가 있는지 소개합니다.", en: "What we study and what it means for patients. In Korean." },
     refs: ["kim2018", "yi2023", "lee2025", "hong2025", "suh2026"]
   }
