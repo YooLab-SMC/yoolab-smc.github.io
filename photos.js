@@ -9,9 +9,11 @@ const PHOTOS = [
   { date: "2026.09.23", title: { ko: "에게안 컨퍼런스 2026", en: "Aegean Conferences 2026" }, whole: true,
     text: { ko: "그리스 크레타, T cells in health and disease", en: "T cells in health and disease, Crete, Greece" }, files: ["aegean-2026-1.jpg"] },
   { date: "2025.06.16", title: { ko: "유럽암연구학회(EACR 2025)", en: "EACR 2025" },
-    text: { ko: "포르투갈 리스본, European Association for Cancer Research", en: "European Association for Cancer Research, Lisbon, Portugal" }, files: ["eacr-2025-2.jpg", "eacr-2025-1.jpg"] },
+    text: { ko: "포르투갈 리스본, European Association for Cancer Research", en: "European Association for Cancer Research, Lisbon, Portugal" }, files: ["eacr-2025-2.jpg", "eacr-2025-1.jpg", "eacr-2025-3.jpg", "eacr-2025-4.jpg"] },
   { date: "2025.03.27", title: { ko: "대한혈액학회 국제학술대회(ICKSH 2025)", en: "ICKSH 2025" },
     text: { ko: "International Congress of the Korean Society of Hematology", en: "International Congress of the Korean Society of Hematology" }, files: ["icksh-2025-1.jpg"] },
+  { date: "2024.03.29", title: { ko: "대한혈액학회 국제학술대회(ICKSH 2024)", en: "ICKSH 2024" },
+    text: { ko: "International Congress of the Korean Society of Hematology", en: "International Congress of the Korean Society of Hematology" }, files: ["icksh-2024-1.jpg"] },
   { date: "2023.10.27", title: { ko: "유럽유전자세포치료학회(ESGCT 2023)", en: "ESGCT 2023" },
     text: { ko: "European Society of Gene and Cell Therapy, 포스터 발표", en: "European Society of Gene and Cell Therapy, poster presentation" }, files: ["esgct-2023-1.jpg", "esgct-2023-2.jpg"] }
 ];
