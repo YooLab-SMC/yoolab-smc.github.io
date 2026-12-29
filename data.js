@@ -56,8 +56,8 @@ const LAB = {
   ],
 
   boldAuthors: ["Yoo KH", "Ju HY", "Hyun JK"], // 논문 저자 중 굵게 표시할 이름
-  pubNote: { ko: "유건희 교수의 주요 논문과 주희영 교수의 논문입니다. 병원에 등록된 논문 목록은 {links}에서 볼 수 있습니다. 서지 정보 출처: PubMed",
-             en: "Selected papers by Prof. Yoo and papers by Prof. Ju. Papers registered with the hospital are listed on ScholarWorks: {links}. Bibliographic data: PubMed" },
+  pubNote: { ko: "유건희 교수의 주요 논문과 주희영, 현주경 교수의 논문입니다. 병원에 등록된 논문 목록은 {links}에서 볼 수 있습니다. 서지 정보 출처: PubMed",
+             en: "Selected papers by Prof. Yoo and papers by Profs. Ju and Hyun. Papers registered with the hospital are listed on ScholarWorks: {links}. Bibliographic data: PubMed" },
 
   /* ── 교수 (적은 순서대로 나옵니다) ───────────────
      pubName(논문 저자 표기)을 적으면 논문의 교수 선택 칸에 나옵니다. */
@@ -118,6 +118,7 @@ const LAB = {
     name: { ko: "현주경", en: "Ju Kyung Hyun, MD, MS" },
     role: { ko: "입원전담교수 · Ju Kyung Hyun, MD, MS", en: "Hospitalist" },
     email: "grapehjk@hanmail.net",
+    pubName: "Hyun JK",
     photo: "images/hyun-jukyung.jpg",
     bio: { ko: "혈액종양병동 입원전담교수로 소아암 환자를 진료합니다.",
            en: "Professor Hyun is a hospitalist in the hematology-oncology ward and treats children with cancer." },
