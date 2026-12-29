@@ -47,9 +47,9 @@ function render() {
   }));
 
   const [before, after = ""] = t(LAB.pubNote).split("{links}");
-  const lists = LAB.pis.map(p => [p, p.links.find(l => l[0] === "ScholarWorks")?.[1]]).filter(x => x[1]);
+  const authors = LAB.pis.filter(p => p.pubName), lists = authors.map(p => [p, p.links.find(l => l[0] === "ScholarWorks")?.[1]]).filter(x => x[1]);
   $("pub-note").replaceChildren(before, ...lists.flatMap(([p, u], i) => [i ? ", " : "", el("a", { href: u }, L(`ScholarWorks(${p.name.ko})`, p.name.en.split(",")[0]))]), after);
-  $("prof").replaceChildren(el("option", { value: "" }, L("전체", "All")), ...LAB.pis.map(p => el("option", { value: p.pubName }, L(p.name.ko, p.name.en.split(",")[0]))));
+  $("prof").replaceChildren(el("option", { value: "" }, L("전체", "All")), ...authors.map(p => el("option", { value: p.pubName }, L(p.name.ko, p.name.en.split(",")[0]))));
   $("prof").value = view.prof;
   const options = [["", L("전체 주제", "All topics")], ...Object.entries(LAB.topics).map(([k, v]) => [k, t(v)])];
   LAB.tracks.filter(r => r.topics.length > 1).forEach(r => options.push([r.topics.join("+"), t(r.name)]));

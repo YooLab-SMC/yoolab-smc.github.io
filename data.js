@@ -14,7 +14,7 @@ const LAB = {
   affiliation: { ko: "성균관대학교 삼성융합의과학원 융합의과학과\n삼성서울병원 소아청소년과",
                  en: "Department of Health Sciences and Technology, SAIHST, Sungkyunkwan University\nDepartment of Pediatrics, Samsung Medical Center" },
   email: "hema2170@skku.edu",            // 대학원 지원·공동연구 문의
-  recruitEmail: "sklee22747@naver.com",  // 연구원 지원
+  recruitEmail: "sk22747.lee@sbri.co.kr",  // 연구원 지원
 
   /* ── 논문 주제 (papers.js의 topic과 같은 이름) ── */
   topics: {
@@ -58,7 +58,8 @@ const LAB = {
   pubNote: { ko: "유건희 교수의 주요 논문과 주희영 교수의 논문입니다. 병원에 등록된 논문 목록은 {links}에서 볼 수 있습니다. 서지 정보 출처: PubMed",
              en: "Selected papers by Prof. Yoo and papers by Prof. Ju. Papers registered with the hospital are listed on ScholarWorks: {links}. Bibliographic data: PubMed" },
 
-  /* ── 연구책임자 (적은 순서대로 나옵니다) ───────── */
+  /* ── 교수 (적은 순서대로 나옵니다) ───────────────
+     pubName(논문 저자 표기)을 적으면 논문의 교수 선택 칸에 나옵니다. */
   pis: [{
     name: { ko: "유건희", en: "Keon Hee Yoo, MD, PhD" },
     role: { ko: "연구책임자, 교수 · Keon Hee Yoo, MD, PhD", en: "Principal investigator, Professor" },
@@ -110,6 +111,28 @@ const LAB = {
         ["2021.02", { ko: "서울대학교 의과대학 대학원 박사", en: "PhD, Seoul National University College of Medicine" }],
         ["2014.02", { ko: "서울대학교 의과대학 대학원 석사", en: "MS, Seoul National University College of Medicine" }],
         ["2009.02", { ko: "서울대학교 의과대학 의학과", en: "MD, Seoul National University College of Medicine" }]
+      ] }
+    ]
+  }, {
+    name: { ko: "현주경", en: "Ju Kyung Hyun, MD, MS" },
+    role: { ko: "입원전담교수 · Ju Kyung Hyun, MD, MS", en: "Hospitalist" },
+    email: "",
+    photo: "images/hyun-jukyung.jpg",
+    bio: { ko: "혈액종양병동 입원전담교수로 소아암 환자를 진료합니다.",
+           en: "Professor Hyun is a hospitalist in the hematology-oncology ward and treats children with cancer." },
+    links: [
+      ["ORCID", "https://orcid.org/0000-0001-9371-3808"],
+      ["ScholarWorks", "https://scholarworks.samsunghospital.com:447/researcher/016f72fa-5993-4428-b0c2-27116b820416/item"]
+    ],
+    history: [
+      { title: { ko: "경력", en: "Appointments" }, items: [
+        ["2023.03~현재", { ko: "삼성서울병원 소아청소년과(혈액종양병동) 입원전담교수", en: "Hospitalist, Department of Pediatrics (hematology-oncology ward), Samsung Medical Center" }],
+        ["2021.03~2023.02", { ko: "양산부산대학교병원 진료교수", en: "Clinical Professor, Pusan National University Yangsan Hospital" }],
+        ["2019.03~2021.02", { ko: "삼성서울병원 소아청소년과 혈액종양분야 임상강사", en: "Clinical Fellow, Pediatric Hematology-Oncology, Samsung Medical Center" }]
+      ] },
+      { title: { ko: "학력", en: "Education" }, items: [
+        ["2018.02", { ko: "고신대학교 대학원 의학과 석사", en: "MS in Medicine, Kosin University" }],
+        ["2014.02", { ko: "고신대학교 의과대학", en: "MD, Kosin University College of Medicine" }]
       ] }
     ]
   }],
