@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0e2038">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230e2038'/%3E%3Ccircle cx='17' cy='15' r='9' fill='%239fb4cf'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261229-7">
+<link rel="stylesheet" href="style.css?v=20261229-8">
 </head>
 <body>
 <!-- 글자 옆 data-en 값은 영어 화면에 나오는 문구입니다. 연구실 내용은 data.js, 논문은 papers.js에서 고치세요. -->
@@ -118,23 +118,23 @@
 </footer>
 
 <dialog id="viewer" aria-labelledby="viewer-title">
-  <img id="viewer-img" alt="">
+  <div class="stage">
+    <img id="viewer-img" alt="" draggable="false">
+    <button id="viewer-prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="sr" data-en="Previous photo">이전 사진</span></button>
+    <button id="viewer-next" type="button" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span class="sr" data-en="Next photo">다음 사진</span></button>
+    <button id="viewer-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr" data-en="Close">닫기</span></button>
+  </div>
   <div class="caption">
     <h3 id="viewer-title"></h3>
-    <p id="viewer-text"></p>
-  </div>
-  <div class="controls">
-    <button id="viewer-prev" type="button" data-en="Previous">이전</button>
     <span id="viewer-count" aria-live="polite"></span>
-    <button id="viewer-next" type="button" data-en="Next">다음</button>
-    <button id="viewer-close" type="button" data-en="Close">닫기</button>
+    <p id="viewer-text"></p>
   </div>
 </dialog>
 
-<script src="data.js?v=20261229-7"></script>
-<script src="papers.js?v=20261229-7"></script>
-<script src="photos.js?v=20261229-7"></script>
-<script src="cells.js?v=20261229-7"></script>
-<script src="app.js?v=20261229-7"></script>
+<script src="data.js?v=20261229-8"></script>
+<script src="papers.js?v=20261229-8"></script>
+<script src="photos.js?v=20261229-8"></script>
+<script src="cells.js?v=20261229-8"></script>
+<script src="app.js?v=20261229-8"></script>
 </body>
 </html>

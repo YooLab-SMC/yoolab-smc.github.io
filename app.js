@@ -135,24 +135,37 @@ $("more").onclick = () => {
 };
 
 /* 사진 게시판 */
-const PAGE = 9, look = { post: null, i: 0, n: PAGE }, file = f => "images/gallery/" + f;
+const PAGE = 9, look = { i: 0, n: PAGE }, file = f => "images/gallery/" + f;
+const SHOTS = PHOTOS.flatMap(p => p.files.map(f => ({ p, f }))); // 모든 글의 사진을 이어서 넘깁니다
 function album() {
   $("photos").hidden = $("photos-link").hidden = !PHOTOS.length;
-  $("album").replaceChildren(...PHOTOS.slice(0, look.n).map(p => el("li", {}, el("button", { type: "button", onclick: () => { look.post = p; look.i = 0; view1(); $("viewer").showModal(); } },
+  $("album").replaceChildren(...PHOTOS.slice(0, look.n).map(p => el("li", {}, el("button", { type: "button", onclick: () => { look.i = SHOTS.findIndex(s => s.p === p); view1(); $("viewer").showModal(); } },
     el("img", { className: p.whole ? "whole" : "", src: file(p.files[0]), alt: "", loading: "lazy" }), el("b", {}, t(p.title)),
     el("span", {}, p.date + (p.files.length > 1 ? L(` · 사진 ${p.files.length}장`, ` · ${p.files.length} photos`) : ""))))));
   $("album-more").hidden = PHOTOS.length <= look.n;
 }
 function view1() {
-  const p = look.post, many = p.files.length > 1;
-  $("viewer-img").src = file(p.files[look.i]);
-  $("viewer-img").alt = `${t(p.title)} ${look.i + 1}`;
+  const { p, f } = SHOTS[look.i], many = SHOTS.length > 1;
+  $("viewer-img").src = file(f);
+  $("viewer-img").alt = `${t(p.title)} ${p.files.indexOf(f) + 1}`;
   $("viewer-title").textContent = t(p.title);
   $("viewer-text").textContent = [p.date, t(p.text)].filter(Boolean).join(" · ");
-  $("viewer-count").textContent = many ? `${look.i + 1} / ${p.files.length}` : "";
+  $("viewer-count").textContent = many ? `${look.i + 1} / ${SHOTS.length}` : "";
   $("viewer-prev").hidden = $("viewer-next").hidden = !many;
+  [1, -1].forEach(d => { new Image().src = file(SHOTS[(look.i + d + SHOTS.length) % SHOTS.length].f); }); // 앞뒤 사진을 미리 받아 둡니다
 }
-const turn = d => { const n = look.post.files.length; look.i = (look.i + d + n) % n; view1(); };
+const turn = d => { look.i = (look.i + d + SHOTS.length) % SHOTS.length; view1(); };
+/* 사진을 옆으로 밀거나, 사진의 왼쪽·오른쪽 절반을 누르면 넘어갑니다 */
+let from = null;
+$("viewer-img").onpointerdown = e => { from = e.isPrimary && !e.button ? [e.clientX, e.clientY] : null; };
+$("viewer-img").onpointercancel = () => { from = null; };
+$("viewer-img").onpointerup = e => {
+  if (!from) return;
+  const x = e.clientX - from[0], y = e.clientY - from[1], box = e.target.getBoundingClientRect();
+  from = null;
+  if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y)) turn(x < 0 ? 1 : -1);
+  else if (Math.hypot(x, y) < 10) turn(e.clientX < box.left + box.width / 2 ? -1 : 1);
+};
 $("viewer-prev").onclick = () => turn(-1);
 $("viewer-next").onclick = () => turn(1);
 $("viewer-close").onclick = () => $("viewer").close();
