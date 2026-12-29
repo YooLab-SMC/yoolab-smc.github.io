@@ -22,7 +22,8 @@ const LAB = {
     hsct:     { ko: "조혈모세포이식", en: "Stem cell transplantation" },
     immune:   { ko: "선천면역결핍·면역질환", en: "Inborn errors of immunity and immune diseases" },
     msc:      { ko: "중간엽줄기세포", en: "Mesenchymal stem cells" },
-    solid:    { ko: "신경모세포종·고형암", en: "Neuroblastoma and solid tumors" }
+    solid:    { ko: "신경모세포종·고형암", en: "Neuroblastoma and solid tumors" },
+    other:    { ko: "기타", en: "Other", hero: false } // hero: false는 첫 화면에 나오지 않습니다
   },
 
   /* ── 연구 분야 ─────────────────────────────────
@@ -47,95 +48,22 @@ const LAB = {
                  en: "Flow cytometry, genetic testing, studies of transplantation, including without myelosuppressive conditioning" },
       topics: ["immune"], art: "immune", image: "" },
     { name: { ko: "중간엽줄기세포 치료", en: "Mesenchymal stem cell therapy" },
-      question: { ko: "중간엽줄기세포를 미리 자극하면 면역 억제 효과가 커지는가? 어떤 면역질환에 쓸 수 있는가?",
-                  en: "Does priming make mesenchymal stem cells more immunosuppressive, and which immune diseases can they treat?" },
+      question: { ko: "중간엽줄기세포를 미리 자극하면 면역 조절 효과가 커지는가? 어떤 면역질환에 쓸 수 있는가?",
+                  en: "Does priming strengthen the immunomodulatory effect of mesenchymal stem cells, and which immune diseases can they treat?" },
       methods: { ko: "인터페론 감마 등 사이토카인 자극, 배양 조건 비교, 이식편대숙주병 등 마우스 모델",
                  en: "Priming with interferon-γ and other cytokines, comparison of culture conditions, mouse models including graft-versus-host disease" },
       topics: ["msc"], art: "msc", image: "" }
   ],
 
-  pubNote: { ko: "주요 논문만 실었습니다. {link}에 2002~2026년 논문 229편이 등록되어 있습니다(2026년 12월 기준). 서지 정보 출처: PubMed",
-             en: "Selected papers. {link} lists 229 papers from 2002 to 2026 (as of December 2026). Bibliographic data: PubMed" },
-
-  /* ── 연구 과제 ─────────────────────────────────
-     role: "pi"(연구책임자) 또는 "member"(참여). period 예: "2024.04~2028.12"
-     출처: IRIS 연구수행정보(2026-12-29 확인), 지원기관은 NTIS·ScienceON 공개 자료 */
-  grants: {
-    current: [
-      { role: "pi", period: "2024.04~2028.12", funder: { ko: "산업통상자원부", en: "Ministry of Trade, Industry and Energy" },
-        title: { ko: "멀티오믹스 기반 혈액암 기전규명과 이를 통한 전암 및 암 예측 진단용 통합 시스템 개발",
-                 en: "Multi-omics study of blood cancer mechanisms and an integrated system for predicting and diagnosing precancer and cancer" },
-        note: { ko: "주관: 을지대학교", en: "Lead institution: Eulji University" } },
-      { role: "pi", period: "", funder: { ko: "대한혈액학회", en: "Korean Society of Hematology" },
-        title: { ko: "중간엽 줄기세포의 내피세포 보호 효과 연구", en: "Analysis of the endothelial protective effect of mesenchymal stem cells" } },
-      { role: "pi", period: "", funder: { ko: "삼성서울병원", en: "Samsung Medical Center" }, title: "",
-        note: { ko: "면역혈소판감소증 중간엽줄기세포 연구 지원", en: "Supports the study of mesenchymal stem cells for immune thrombocytopenia" } },
-      { role: "member", period: "2022.07~2030.12", funder: { ko: "보건복지부", en: "Ministry of Health and Welfare" },
-        title: { ko: "GMP 기반 임상등급 유전자치료제 대량생산 시스템 구축",
-                 en: "GMP-compliant production system for large-scale manufacturing of clinical-grade gene therapy" } }
-    ],
-    completed: [
-      { role: "pi", period: "2022.03~2025.02", funder: "",
-        title: { ko: "기능 강화 중간엽줄기세포의 내피세포 손상 회복을 통한 골수 미세 환경 개선 효과 연구",
-                 en: "Improving the bone marrow microenvironment through endothelial repair by enhanced mesenchymal stem cells" } },
-      { role: "pi", period: "2019.11~2021.11", funder: { ko: "중소벤처기업부, 중소기업기술정보진흥원", en: "Ministry of SMEs and Startups, TIPA" },
-        title: { ko: "고효능 면역조절 줄기세포 치료제 IntenCell®-aGVHD 개발을 위한 상업 임상시험",
-                 en: "Commercial clinical trial of IntenCell®-aGVHD, a high-potency immunomodulatory stem cell therapy" },
-        note: { ko: "주관: ㈜세렌라이프", en: "Led by an industry partner" } },
-      { role: "pi", period: "2019.09~2022.02", funder: { ko: "과학기술정보통신부, 한국연구재단", en: "Ministry of Science and ICT, NRF" },
-        title: { ko: "효능 증진 중간엽줄기세포 기반 면역질환 유전자치료제 구축 기술 개발",
-                 en: "Technology for enhancing immunosuppressive efficacy of mesenchymal stem cell-based gene therapy for immune disease" } },
-      { role: "pi", period: "2018.06~2019.05", funder: { ko: "교육부", en: "Ministry of Education" },
-        title: { ko: "Crispr/Cas9을 이용한 SOCS 발현 제어 줄기세포 구현 및 면역억제능 증진 분석",
-                 en: "CRISPR/Cas9 control of SOCS expression to enhance the immunosuppressive capacity of stem cells" } },
-      { role: "pi", period: "2015.12~2018.11", funder: "",
-        title: { ko: "조혈모세포 생착 증진 및 이식편대숙주병 극복을 위한 기능 강화 중간엽줄기세포의 유효성 평가",
-                 en: "Efficacy of enhanced mesenchymal stem cells in promoting engraftment and treating graft-versus-host disease" } },
-      { role: "pi", period: "2014.05~2017.04", funder: { ko: "미래창조과학부", en: "Ministry of Science, ICT and Future Planning" },
-        title: { ko: "인간 간엽줄기세포에서 SOCS의 역할 규명과 기능 제어를 통한 면역억제능 증진 연구",
-                 en: "Role and control of SOCS in human mesenchymal stem cells to enhance immunosuppression" } },
-      { role: "pi", period: "2011.05~2014.04", funder: { ko: "미래창조과학부", en: "Ministry of Science, ICT and Future Planning" },
-        title: { ko: "백혈병에 대한 TRAIL 내성 기전 규명 및 영상 이미지 도입 백혈병 동물모델을 이용한 내성인자 표적 효능 평가",
-                 en: "Mechanisms of TRAIL resistance in leukemia and targeting of resistance factors in an imaging animal model" } },
-      { role: "member", period: "2021.04~2022.12", funder: { ko: "보건복지부, 국립암센터", en: "Ministry of Health and Welfare, National Cancer Center" },
-        title: { ko: "소아청소년암 환자의 진료현황 분석을 통해 전국단위 및 권역단위의 진료제공과 통합지지 연계정책 연구",
-                 en: "National and regional care delivery and supportive care policy for children and adolescents with cancer" } },
-      { role: "member", period: "2019.07~2019.12", funder: "",
-        title: { ko: "글로벌 선도를 위한 줄기세포 재생의료 사업화 촉진 및 개방형 연구 비지니스 플랫폼 활성화",
-                 en: "Commercialization of stem cell regenerative medicine and an open research business platform" } },
-      { role: "member", period: "2018.07~2020.09", funder: { ko: "보건복지부", en: "Ministry of Health and Welfare" },
-        title: { ko: "재발/불응성 악성질환의 종양유전체 기반 표적항암제 치료",
-                 en: "Tumor genome-guided targeted therapy for relapsed or refractory malignancies" } },
-      { role: "member", period: "2014.12~2023.01", funder: { ko: "보건복지부, 한국보건산업진흥원", en: "Ministry of Health and Welfare, KHIDI" },
-        title: { ko: "소아난치성질환 극복을 위한 중간엽 줄기세포 재생치료제 개발",
-                 en: "Mesenchymal stem cell regenerative therapy for intractable pediatric diseases" } },
-      { role: "member", period: "2014.07~2015.01", funder: "",
-        title: { ko: "난치성 혈액종양 극복을 위한 R&D 전략수립", en: "R&D strategy for intractable hematologic malignancies" } }
-    ]
-  },
-
-  /* 진행 중인 연구. review: true 이면 "심사 중"이 붙습니다. */
-  studies: [
-    { group: { ko: "진행 중인 기초연구", en: "Laboratory studies" }, items: [
-      { review: true, text: { ko: "면역혈소판감소증(ITP) 치료를 위한 인터페론 감마 자극 중간엽줄기세포 연구", en: "Interferon-γ-primed mesenchymal stem cells for immune thrombocytopenia (ITP)" } },
-      { review: true, text: { ko: "부설판으로 손상된 혈관내피세포와 중간엽줄기세포의 상호작용 연구", en: "Interaction of mesenchymal stem cells with busulfan-injured endothelial cells" } },
-      { text: { ko: "면역질환 치료를 위한 중간엽줄기세포의 면역관문 조절 기전 연구", en: "Immune checkpoint regulation by mesenchymal stem cells for immune diseases" } }
-    ] },
-    { group: { ko: "진행 중인 임상연구", en: "Clinical studies" }, items: [
-      { text: { ko: "영아 및 초고위험군 급성림프모구백혈병 임상연구", en: "Infant and very high-risk acute lymphoblastic leukemia" } },
-      { text: { ko: "CAR-T 세포치료 환자의 시판 후 조사와 장기 추적", en: "Post-marketing surveillance and long-term follow-up after CAR-T cell therapy" } },
-      { text: { ko: "만성 이식편대숙주병 치료제의 안전성·유효성 조사", en: "Safety and effectiveness of treatment for chronic graft-versus-host disease" } },
-      { text: { ko: "혈관종양·혈관기형 환자의 시롤리무스 치료 추적관찰 코호트", en: "Follow-up cohort of patients with vascular tumors or malformations treated with sirolimus" } },
-      { text: { ko: "국내 유전용혈빈혈 환자 레지스트리 구축과 운영", en: "Korean registry of hereditary hemolytic anemia" } },
-      { text: { ko: "소아청소년 암 관련 유전자 발굴과 혈액암 정밀의료 플랫폼 구축", en: "Cancer gene discovery in children and adolescents and a precision medicine platform for blood cancers" } }
-    ] }
-  ],
+  pubNote: { ko: "유건희 교수의 주요 논문과 주희영 교수의 논문입니다. 병원에 등록된 논문 목록은 {links}에서 볼 수 있습니다. 서지 정보 출처: PubMed",
+             en: "Selected papers by Prof. Yoo and papers by Prof. Ju. Papers registered with the hospital are listed on ScholarWorks: {links}. Bibliographic data: PubMed" },
 
   /* ── 연구책임자 (적은 순서대로 나옵니다) ───────── */
   pis: [{
     name: { ko: "유건희", en: "Keon Hee Yoo, MD, PhD" },
     role: { ko: "연구책임자, 교수 · Keon Hee Yoo, MD, PhD", en: "Principal investigator, Professor" },
     email: "hema2170@skku.edu",
+    pubName: "Yoo KH", // 논문 저자 표기
     photo: "images/pi.jpg",
     bio: { ko: "소아 백혈병과 혈액질환을 진료합니다. 주요 연구 분야는 조혈모세포이식이며, 중간엽줄기세포를 이식 합병증을 비롯한 면역질환과 백혈병 치료에 쓰기 위한 전임상 연구도 하고 있습니다.",
            en: "Professor Yoo treats children with leukemia and blood disorders. The main research focus is hematopoietic stem cell transplantation, alongside preclinical work on mesenchymal stem cells for transplant complications, other immune diseases and leukemia." },
@@ -153,17 +81,24 @@ const LAB = {
         ["2009.02", { ko: "서울대학교 대학원 의학과 박사", en: "PhD in Medicine, Seoul National University" }],
         ["2001.02", { ko: "서울대학교 대학원 의학과 석사", en: "MS in Medicine, Seoul National University" }],
         ["1995.02", { ko: "서울대학교 의과대학 의학사", en: "MD, Seoul National University College of Medicine" }]
+      ] },
+      { title: { ko: "수상", en: "Awards" }, items: [
+        ["2021.08", { ko: "대한조혈모세포이식학회 선도연구자상", en: "Leading Researcher Award, Korean Society of Blood and Marrow Transplantation" }],
+        ["2017.05", { ko: "대한혈액학회 춘계학술대회 최우수구연상", en: "Best Oral Presentation, Korean Society of Hematology Spring Meeting" }],
+        ["2016.08", { ko: "대한조혈모세포이식학회 우수논문상", en: "Outstanding Paper Award, Korean Society of Blood and Marrow Transplantation" }]
       ] }
     ]
   }, {
     name: { ko: "주희영", en: "Hee Young Ju, MD, PhD" },
     role: { ko: "연구책임자, 임상부교수 · Hee Young Ju, MD, PhD", en: "Principal investigator, Clinical Associate Professor" },
     email: "hyju320@gmail.com",
+    pubName: "Ju HY",
     photo: "images/ju-heeyoung.jpg",
     bio: { ko: "백혈병, 림프종, 빈혈, 혈소판감소증, 혈관종, 혈관기형을 진료하며, 조혈모세포이식과 CAR-T 세포치료를 담당합니다.",
            en: "Professor Ju treats children with leukemia, lymphoma, anemia, thrombocytopenia, hemangioma and vascular malformations, and provides hematopoietic stem cell transplantation and CAR-T cell therapy." },
     links: [
-      ["ORCID", "https://orcid.org/0000-0001-6744-0412"]
+      ["ORCID", "https://orcid.org/0000-0001-6744-0412"],
+      ["ScholarWorks", "https://scholarworks.samsunghospital.com:447/researcher/5f5efd59-2729-4e85-a775-666d47fbf848/item"]
     ],
     history: [
       { title: { ko: "경력", en: "Appointments" }, items: [
@@ -193,20 +128,6 @@ const LAB = {
     ] }
   ],
 
-  /* ── 소식과 세미나 (최근 것을 맨 위에) ───────────
-     예) { date: "2027.03", type: { ko: "학회", en: "Conference" }, text: { ko: "…", en: "…" }, link: "" } */
-  news: [
-    { date: "2026", type: { ko: "논문", en: "Paper" }, link: "https://doi.org/10.4143/crt.2025.583",
-      text: { ko: "사이토카인으로 자극한 중간엽줄기세포가 급성골수성백혈병 세포에 미치는 영향, Cancer Research and Treatment", en: "Effect of cytokine-primed mesenchymal stromal cells on acute myeloid leukemia cells, Cancer Research and Treatment" } },
-    { date: "2026", type: { ko: "논문", en: "Paper" }, link: "https://doi.org/10.1093/nar/gkag486",
-      text: { ko: "급성림프모구백혈병에서 ZNF184와 예후의 관계, Nucleic Acids Research", en: "ZNF184 and prognosis in acute lymphoblastic leukemia, Nucleic Acids Research" } },
-    { date: "2021.08", type: { ko: "수상", en: "Award" }, text: { ko: "유건희 교수, 대한조혈모세포이식학회 선도연구자상", en: "Prof. Yoo, Leading Researcher Award, Korean Society of Blood and Marrow Transplantation" } },
-    { date: "2017.05", type: { ko: "수상", en: "Award" }, text: { ko: "유건희 교수, 대한혈액학회 춘계학술대회 최우수구연상", en: "Prof. Yoo, Best Oral Presentation, Korean Society of Hematology Spring Meeting" } },
-    { date: "2016.08", type: { ko: "수상", en: "Award" }, text: { ko: "유건희 교수, 대한조혈모세포이식학회 우수논문상", en: "Prof. Yoo, Outstanding Paper Award, Korean Society of Blood and Marrow Transplantation" } }
-  ],
-  seminars: [
-  ],
-
   /* ── 지원 및 문의 ───────────────────────────── */
   join: {
     // open: 모집 중이면 true, 아니면 false
@@ -222,14 +143,7 @@ const LAB = {
       { ko: "서류 검토 후 면담 일정을 알려 드립니다.", en: "We read your documents and contact you about an interview." }
     ],
     graduate: { ko: "대학원 지원은 이력서와 희망 과정을, 공동연구는 제안 내용을 아래 이메일로 보내 주세요.",
-                en: "For graduate study, send your CV and intended degree program to the address below. For collaboration, send your proposal to the same address." },
-    // 문의 폼의 종류. to: "recruit"는 연구원 지원 주소로, "lab"은 연구실 주소로 갑니다.
-    formTypes: [
-      { to: "recruit", name: { ko: "연구원 지원", en: "Research position" } },
-      { to: "lab", name: { ko: "대학원 지원", en: "Graduate study" } },
-      { to: "lab", name: { ko: "공동연구", en: "Collaboration" } },
-      { to: "lab", name: { ko: "기타 문의", en: "Other" } }
-    ]
+                en: "For graduate study, send your CV and intended degree program to the address below. For collaboration, send your proposal to the same address." }
   },
 
   address: {

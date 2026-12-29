@@ -17,8 +17,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 main>section:not(.hero){padding-block:88px}
 .tint{background:var(--tint)}
 .body{margin-top:36px}
-#publications{position:relative}
-#publications::before{content:"";position:absolute;top:0;left:32px;right:32px;border-top:1px solid var(--line)}
+#publications,#people,#photos{position:relative}
+#publications::before,#people::before,#photos::before{content:"";position:absolute;top:0;left:32px;right:32px;border-top:1px solid var(--line)}
 .split{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px}
 .head p{margin-top:14px;font-size:15px;color:var(--slate)}
 [hidden]{display:none!important}
@@ -73,7 +73,7 @@ main>section:not(.hero){padding-block:88px}
 /* 논문 */
 label{display:block;font-size:15px;font-weight:600}
 input,select,textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;min-height:46px;border:1px solid #8e9cab;border-radius:4px;background:#fff;font-size:16px;font-weight:400}
-.tools{display:grid;grid-template-columns:1fr 260px;gap:16px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) 170px 240px;gap:16px}
 .years{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
 .years button{min-height:38px;padding:0 9px;border:1px solid transparent;border-radius:4px;background:none;font-size:15px;font-variant-numeric:tabular-nums;cursor:pointer}
 .years button:hover{border-color:var(--navy)}
@@ -91,21 +91,6 @@ input,select,textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;
 .paper p.links{margin-top:8px}
 .paper .none{color:var(--slate)}
 #more{margin-top:24px}
-
-/* 과제 */
-#projects h3:not(:first-child){margin-top:56px}
-.grants{width:100%;margin-top:14px;border-collapse:collapse;font-size:16px}
-.grants th{padding:8px 16px 8px 0;border-bottom:2px solid var(--navy);text-align:left;font-size:15px;color:var(--slate);font-weight:600}
-.grants td{padding:14px 16px 14px 0;border-bottom:1px solid #c9d2dc;vertical-align:top;line-height:1.55}
-.grants td:first-child{font-weight:600}
-.grants td small{display:block;font-size:15px;font-weight:400;color:var(--slate)}
-.grants th:nth-child(2){width:27%}.grants th:nth-child(3){width:180px}
-.grants td:last-child{font-variant-numeric:tabular-nums}
-summary{width:fit-content;margin-top:16px;padding:6px 0;color:var(--link);font-weight:600;cursor:pointer}
-.studies{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:36px}
-.studies h4{font-size:17px;color:var(--navy)}
-.studies li{padding:10px 0;border-bottom:1px solid #c9d2dc;font-size:16px;line-height:1.55}
-.studies em{margin-left:8px;font-size:14px;font-style:normal;font-weight:600;color:var(--slate);white-space:nowrap}
 
 /* 구성원 */
 .pi{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1.1fr);gap:40px;margin-top:36px}
@@ -125,21 +110,30 @@ summary{width:fit-content;margin-top:16px;padding:6px 0;color:var(--link);font-w
 .members p{font-size:15px;line-height:1.5;color:var(--slate)}
 .members p.does{color:var(--ink);margin-top:4px}
 
-/* 소식 */
-.newsgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:48px}
-.newsgrid ul{margin-top:12px;border-top:2px solid var(--navy)}
-.newsgrid li{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #c9d2dc;font-size:16px;line-height:1.55}
-.newsgrid time{color:var(--slate);font-variant-numeric:tabular-nums}
-.newsgrid li b{margin-right:10px;color:var(--slate);font-size:15px;font-weight:600}
-.newsgrid li a{color:var(--ink);text-decoration-color:#9aa8b8}
-.newsgrid li a:hover{color:var(--link)}
-.newsgrid:has(#seminar-list .empty){grid-template-columns:minmax(0,1fr);gap:36px}
-.newsgrid li.empty{display:block;color:var(--slate)}
+/* 사진 게시판 */
+.album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;margin-top:36px}
+.album button{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.album img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--tint)}
+.album img.whole{object-fit:contain;background:var(--navy)}
+.album b{display:block;margin-top:12px;font-size:18px;line-height:1.5;color:var(--navy)}
+.album button:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.album span{font-size:15px;color:var(--slate);font-variant-numeric:tabular-nums}
+#album-more{margin-top:36px}
+#viewer{width:min(1000px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:4px;color:var(--ink)}
+#viewer::backdrop{background:rgb(8 18 32/.8)}
+#viewer img{display:block;width:100%;height:min(66dvh,667px);object-fit:contain;background:var(--navy)}
+#viewer .caption{padding:18px 24px 0}
+#viewer .caption p{margin-top:2px;font-size:15px;color:var(--slate)}
+#viewer .controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 24px 20px}
+#viewer .controls button{min-height:42px;padding:0 16px;border:1px solid #8e9cab;border-radius:4px;background:#fff;font-size:15px;cursor:pointer}
+#viewer .controls button:hover{border-color:var(--navy)}
+#viewer-count{font-size:15px;font-variant-numeric:tabular-nums}
+#viewer-close{margin-left:auto}
 
 /* 지원·문의 */
-.joingrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;margin-top:36px;align-items:start}
+.joingrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;margin-top:36px;align-items:start}
 .joingrid>div>h3:not(:first-child){margin-top:40px}
-.role{padding:16px 0;border-bottom:1px solid var(--line)}
+.role{padding:16px 0;border-bottom:1px solid #c9d2dc}
 .role p{margin-top:4px}
 #grad-text,#address,footer p{margin-top:8px}
 .role h4{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:18px}
@@ -151,10 +145,6 @@ summary{width:fit-content;margin-top:16px;padding:6px 0;color:var(--link);font-w
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px;font-weight:600}
 .mail button{min-height:38px;padding:0 14px;border:1px solid #8e9cab;border-radius:4px;background:#fff;font-size:15px;cursor:pointer}
 .mail button:hover{border-color:var(--navy)}
-form{padding:32px;background:var(--tint);border-radius:4px}
-form label,form .btn{margin-top:18px}
-textarea{resize:vertical}
-.hint{margin-top:12px;font-size:15px;line-height:1.6;color:var(--slate)}
 .place{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:48px;margin-top:72px}
 .place h3:not(:first-child){margin-top:32px}
 .maplinks{display:flex;gap:18px;margin-top:8px}
@@ -175,6 +165,7 @@ footer b{color:#fff;font-size:18px}
   .pi{grid-template-columns:200px minmax(0,1fr)}
   .pi>:last-child{grid-column:1/-1}
   .members{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .album{grid-template-columns:repeat(2,minmax(0,1fr))}
   .joingrid,.place{grid-template-columns:minmax(0,1fr);gap:44px}
 }
 @media(max-width:680px){
@@ -182,27 +173,24 @@ footer b{color:#fff;font-size:18px}
   h2{font-size:28px}
   .wrap{padding-inline:20px}
   .top{padding-inline:20px}
-  #publications::before{left:20px;right:20px}
+  #publications::before,#people::before,#photos::before{left:20px;right:20px}
   .top nav{padding-inline:20px}
   main>section:not(.hero){padding-block:60px}
   .hero svg{inset:auto 0 0;height:210px}
   .hero .wrap{padding-block:52px 246px}
   .hero h1{font-size:60px}
   .slogan{font-size:22px}
-  .tracks,.studies,.newsgrid,.tools{grid-template-columns:minmax(0,1fr)}
+  .tracks,.tools{grid-template-columns:minmax(0,1fr)}
   .tracks{gap:44px}
   .yeargroup{display:block}
-  .grants thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-  .grants tr{display:block;padding:14px 0;border-bottom:1px solid #c9d2dc}
-  .grants td{display:block;padding:0;border:0}
-  .grants td+td{margin-top:4px;font-size:15px;color:var(--slate)}
-  .grants{border-top:2px solid var(--navy)}
   .pi{grid-template-columns:minmax(0,1fr);gap:22px}
   .pi>img{width:180px}
   .pi dl{grid-template-columns:132px 1fr}
   .members{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
+  .album{grid-template-columns:minmax(0,1fr);gap:32px}
+  #viewer img{height:54dvh}
+  #viewer .caption,#viewer .controls{padding-inline:16px}
   .members a{font-size:14px;letter-spacing:-.01em}
-  form{padding:22px 18px}
   .place iframe{height:280px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

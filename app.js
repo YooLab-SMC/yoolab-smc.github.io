@@ -12,7 +12,6 @@ try { if (localStorage.getItem("lang") === "en") lang = "en"; } catch {}
 const t = v => v == null ? "" : typeof v === "string" ? v : v[lang] ?? v.ko; // {ko, en} 또는 그냥 문자열
 const L = (ko, en) => lang === "en" ? en : ko;
 const todo = (ko, en) => LAB.draft ? el("span", { className: "todo" }, L(ko + " 입력 필요", en + " needed")) : "";
-const mailto = (to, subject, body) => `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 /* 바뀌지 않는 문구: HTML의 한국어 원문을 기억해 두고 data-en과 바꿔 끼웁니다 */
 const fixed = [...document.querySelectorAll("[data-en]")].map(e => [e, e.textContent]);
@@ -30,7 +29,7 @@ function render() {
   $("lab-name").textContent = t(LAB.name);
   $("slogan").textContent = t(LAB.slogan);
   $("affiliation").textContent = t(LAB.affiliation);
-  $("keywords").replaceChildren(...Object.keys(LAB.topics).map(id =>
+  $("keywords").replaceChildren(...Object.keys(LAB.topics).filter(id => LAB.topics[id].hero !== false).map(id =>
     el("li", {}, el("a", { href: "#publications", onclick: () => showTopic(id) }, t(LAB.topics[id])))));
 
   $("tracks").replaceChildren(...LAB.tracks.map(r => {
@@ -47,28 +46,17 @@ function render() {
       el("button", { type: "button", onclick: () => { showTopic(r.topics.join("+")); $("publications").scrollIntoView(); } }, L("관련 논문 보기", "Related papers")));
   }));
 
-  const [before, after = ""] = t(LAB.pubNote).split("{link}");
-  $("pub-note").replaceChildren(before, el("a", { href: LAB.pis[0].links.find(l => l[0] === "ScholarWorks")?.[1] || "#people" }, "ScholarWorks"), after);
+  const [before, after = ""] = t(LAB.pubNote).split("{links}");
+  const lists = LAB.pis.map(p => [p, p.links.find(l => l[0] === "ScholarWorks")?.[1]]).filter(x => x[1]);
+  $("pub-note").replaceChildren(before, ...lists.flatMap(([p, u], i) => [i ? ", " : "", el("a", { href: u }, L(`ScholarWorks(${p.name.ko})`, p.name.en.split(",")[0]))]), after);
+  $("prof").replaceChildren(el("option", { value: "" }, L("전체", "All")), ...LAB.pis.map(p => el("option", { value: p.pubName }, L(p.name.ko, p.name.en.split(",")[0]))));
+  $("prof").value = view.prof;
   const options = [["", L("전체 주제", "All topics")], ...Object.entries(LAB.topics).map(([k, v]) => [k, t(v)])];
   LAB.tracks.filter(r => r.topics.length > 1).forEach(r => options.push([r.topics.join("+"), t(r.name)]));
   $("topic").replaceChildren(...options.map(([v, s]) => el("option", { value: v }, s)));
   $("topic").value = view.topic;
   $("q").placeholder = L("제목, 저자, 학술지", "Title, author or journal");
   papers();
-
-  const grants = list => el("table", { className: "grants" },
-    el("thead", {}, el("tr", {}, ...[L("과제명", "Title"), L("지원기관", "Funder"), L("기간", "Period")].map(s => el("th", { scope: "col" }, s)))),
-    el("tbody", {}, ...list.map(g => el("tr", {},
-      el("td", {}, t(g.title) || todo("과제명", "Title"), g.note ? el("small", {}, t(g.note)) : ""),
-      el("td", {}, t(g.funder) || todo("지원기관", "Funder")),
-      el("td", {}, g.period || todo("기간", "Period"))))));
-  for (const [box, list] of [["grants-current", LAB.grants.current], ["grants-done", LAB.grants.completed]]) {
-    const member = list.filter(g => g.role === "member"), open = $(box).querySelector("details")?.open;
-    $(box).replaceChildren(grants(list.filter(g => g.role !== "member")));
-    if (member.length) $(box).append(el("details", { open: !!open }, el("summary", {}, L(`참여 과제 ${member.length}건`, `Participating (${member.length})`)), grants(member)));
-  }
-  $("studies").replaceChildren(...LAB.studies.map(s => el("div", {}, el("h4", {}, t(s.group)),
-    el("ul", {}, ...s.items.map(i => el("li", {}, t(i.text), i.review ? el("em", {}, L("심사 중", "Under review")) : ""))))));
 
   $("pi").replaceChildren(...LAB.pis.map(p => el("div", { className: "pi" },
     el("img", { src: p.photo, alt: t(p.name), width: 400, height: 500 }),
@@ -83,22 +71,15 @@ function render() {
       el("h4", {}, t(m.name)), el("p", {}, t(m.role)), m.topic === null ? "" : el("p", { className: "does" }, t(m.topic) || todo("연구 주제", "Topic")),
       el("p", {}, m.email ? el("a", { href: "mailto:" + m.email }, m.email) : todo("이메일", "Email"))))))));
 
-  const news = (list, none) => list.length
-    ? list.map(n => el("li", {}, el("time", {}, n.date), el("span", {}, n.type ? el("b", {}, t(n.type)) : "", n.link ? el("a", { href: n.link }, t(n.text)) : t(n.text))))
-    : [el("li", { className: "empty" }, none)];
-  $("news-list").replaceChildren(...news(LAB.news, L("소식이 없습니다.", "No news yet.")));
-  $("seminar-list").replaceChildren(...news(LAB.seminars, L("예정된 세미나가 없습니다.", "No seminars scheduled.")));
+  album();
 
   const j = LAB.join;
   $("roles").replaceChildren(...j.roles.map(r => el("div", { className: "role" },
-    el("h4", {}, t(r.name), el("span", { className: r.open ? "open" : "" }, r.open ? L("모집 중", "Open") : L("모집 안 함", "Closed"))),
+    el("h4", {}, t(r.name), el("span", { className: r.open ? "open" : "" }, r.open ? L("모집 중", "Open") : L("추후 모집", "Opening later"))),
     el("p", {}, t(r.text)))));
   $("steps").replaceChildren(...j.steps.map(s => el("li", {}, t(s))));
   $("grad-text").textContent = t(j.graduate);
   mailRow($("recruit-mail"), LAB.recruitEmail); mailRow($("lab-mail"), LAB.email);
-  const chosen = $("form-type").value;
-  $("form-type").replaceChildren(...j.formTypes.map((f, i) => el("option", { value: i }, t(f.name))));
-  if (chosen) $("form-type").value = chosen;
   $("nav").setAttribute("aria-label", L("주 메뉴", "Main menu"));
   $("years").setAttribute("aria-label", L("연도", "Year"));
 
@@ -124,12 +105,13 @@ function mailRow(box, address) {
   box.replaceChildren(el("a", { href: "mailto:" + address }, address), b, said);
 }
 
-/* 논문: 연도, 주제, 검색어 */
-const STEP = 12, view = { year: "", topic: "", q: "", n: STEP };
+/* 논문: 연도, 교수, 주제, 검색어 */
+const STEP = 12, view = { year: "", topic: "", prof: "", q: "", n: STEP };
 const allYears = [...new Set(PAPERS.map(p => p.year))].sort((a, b) => b - a);
 function papers() {
   const words = view.q.toLowerCase().split(/\s+/).filter(Boolean), topics = view.topic.split("+");
   const hit = PAPERS.filter(p => (!view.year || p.year === view.year) && (!view.topic || topics.includes(p.topic)) &&
+    (!view.prof || p.authors.split(", ").includes(view.prof)) &&
     words.every(w => `${p.title} ${p.authors} ${p.journal} ${p.year} ${LAB.topics[p.topic]?.ko ?? ""} ${LAB.topics[p.topic]?.en ?? ""}`.toLowerCase().includes(w)));
   $("years").replaceChildren(...["", ...allYears].map(y => el("button", { type: "button", "aria-pressed": String(view.year === y), "data-y": y,
     onclick: () => { view.year = y; view.n = STEP; papers(); $("years").querySelector(`[data-y="${y}"]`).focus(); } }, y ? String(y) : L("전체", "All"))));
@@ -143,29 +125,40 @@ function papers() {
         p.pdf ? el("a", { href: p.pdf }, "PDF") : LAB.draft ? el("span", { className: "none" }, L("PDF 없음", "No PDF")) : "")))))));
   $("more").hidden = hit.length <= view.n;
 }
-function showTopic(id) { Object.assign(view, { topic: id, year: "", q: "", n: STEP }); $("topic").value = id; $("q").value = ""; papers(); }
+function showTopic(id) { Object.assign(view, { topic: id, year: "", prof: "", q: "", n: STEP }); $("topic").value = id; $("prof").value = ""; $("q").value = ""; papers(); }
 $("q").oninput = e => { view.q = e.target.value; view.n = STEP; papers(); };
 $("topic").onchange = e => { view.topic = e.target.value; view.n = STEP; papers(); };
+$("prof").onchange = e => { view.prof = e.target.value; view.n = STEP; papers(); };
 $("more").onclick = () => {
   const old = view.n; view.n += STEP; papers();
   const next = document.querySelectorAll(".paper")[old]; next.tabIndex = -1; next.focus({ preventScroll: true });
 };
 
-/* 문의: 서버 없이 방문자의 메일 앱을 엽니다 */
-$("form").onsubmit = async e => {
-  e.preventDefault();
-  const d = new FormData(e.target), f = LAB.join.formTypes[d.get("type")];
-  const to = f.to === "recruit" ? LAB.recruitEmail : LAB.email, subject = `[Yoo Lab] ${t(f.name)} - ${d.get("name")}`;
-  let url = mailto(to, subject, d.get("body")), copied = false;
-  if (url.length > 1900) { // 긴 주소는 메일 앱이 열리지 않을 수 있어 내용을 복사해 둡니다
-    try { await navigator.clipboard.writeText(d.get("body")); copied = true; } catch {}
-    if (copied) url = mailto(to, subject, "");
-  }
-  $("form-hint").textContent = copied
-    ? L(`내용이 길어 자동으로 복사했습니다. 메일 본문에 붙여 넣어 ${to}로 보내 주세요.`, `Your message is long, so it was copied. Paste it into the email. To: ${to}`)
-    : L(`메일 앱이 열리지 않으면 ${to}로 보내 주세요.`, `If your mail app does not open, write to ${to}.`);
-  location.href = url;
-};
+/* 사진 게시판 */
+const PAGE = 9, look = { post: null, i: 0, n: PAGE }, file = f => "images/gallery/" + f;
+function album() {
+  $("photos").hidden = $("photos-link").hidden = !PHOTOS.length;
+  $("album").replaceChildren(...PHOTOS.slice(0, look.n).map(p => el("li", {}, el("button", { type: "button", onclick: () => { look.post = p; look.i = 0; view1(); $("viewer").showModal(); } },
+    el("img", { className: p.whole ? "whole" : "", src: file(p.files[0]), alt: "", loading: "lazy" }), el("b", {}, t(p.title)),
+    el("span", {}, p.date + (p.files.length > 1 ? L(` · 사진 ${p.files.length}장`, ` · ${p.files.length} photos`) : ""))))));
+  $("album-more").hidden = PHOTOS.length <= look.n;
+}
+function view1() {
+  const p = look.post, many = p.files.length > 1;
+  $("viewer-img").src = file(p.files[look.i]);
+  $("viewer-img").alt = `${t(p.title)} ${look.i + 1}`;
+  $("viewer-title").textContent = t(p.title);
+  $("viewer-text").textContent = [p.date, t(p.text)].filter(Boolean).join(" · ");
+  $("viewer-count").textContent = many ? `${look.i + 1} / ${p.files.length}` : "";
+  $("viewer-prev").hidden = $("viewer-next").hidden = !many;
+}
+const turn = d => { const n = look.post.files.length; look.i = (look.i + d + n) % n; view1(); };
+$("viewer-prev").onclick = () => turn(-1);
+$("viewer-next").onclick = () => turn(1);
+$("viewer-close").onclick = () => $("viewer").close();
+$("viewer").onclick = e => { if (e.target === $("viewer")) $("viewer").close(); };
+$("viewer").onkeydown = e => { if (e.key === "ArrowLeft") turn(-1); if (e.key === "ArrowRight") turn(1); };
+$("album-more").onclick = () => { const old = look.n; look.n += PAGE; album(); $("album").children[old].firstChild.focus({ preventScroll: true }); };
 
 /* 언어, 메뉴 */
 $("lang").onclick = () => { lang = L("en", "ko"); try { localStorage.setItem("lang", lang); } catch {} render(); };

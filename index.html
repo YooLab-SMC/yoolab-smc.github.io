@@ -23,9 +23,8 @@
   <nav id="nav" aria-label="주 메뉴">
     <a href="#research" data-en="Research">연구</a>
     <a href="#publications" data-en="Publications">논문</a>
-    <a href="#projects" data-en="Projects">과제</a>
     <a href="#people" data-en="People">구성원</a>
-    <a href="#news" data-en="News">소식</a>
+    <a href="#photos" id="photos-link" data-en="Gallery" hidden>갤러리</a>
     <a href="#join" data-en="Join &amp; Contact">지원·문의</a>
   </nav>
   <button id="lang" type="button"></button>
@@ -60,6 +59,8 @@
       <div class="tools">
         <label><span data-en="Keyword">검색</span>
           <input id="q" type="search" autocomplete="off"></label>
+        <label><span data-en="Professor">교수</span>
+          <select id="prof"></select></label>
         <label><span data-en="Topic">주제</span>
           <select id="topic"></select></label>
       </div>
@@ -70,69 +71,45 @@
     </div>
   </section>
 
-  <section class="tint" id="projects">
-    <div class="wrap">
-      <h2 data-en="Projects &amp; grants">연구 과제</h2>
-      <div class="body">
-        <h3 data-en="Current">진행 중</h3>
-        <div id="grants-current"></div>
-        <div class="studies" id="studies"></div>
-        <h3 data-en="Completed">완료</h3>
-        <div id="grants-done"></div>
-      </div>
-    </div>
-  </section>
-
   <section class="wrap" id="people">
     <h2 data-en="People">구성원</h2>
     <div id="pi"></div>
     <div id="members"></div>
   </section>
 
-  <section class="tint" id="news">
-    <div class="wrap">
-      <h2 data-en="News &amp; seminars">소식과 세미나</h2>
-      <div class="newsgrid body">
-        <div><h3 data-en="News">소식</h3><ul id="news-list"></ul></div>
-        <div><h3 data-en="Seminars">세미나</h3><ul id="seminar-list"></ul></div>
-      </div>
-    </div>
+  <section class="wrap" id="photos" hidden>
+    <h2 data-en="Gallery">갤러리</h2>
+    <ul class="album" id="album"></ul>
+    <button class="btn" id="album-more" type="button" data-en="Show more">더 보기</button>
   </section>
 
-  <section class="wrap" id="join">
-    <h2 data-en="Join us &amp; contact">지원 및 문의</h2>
-    <div class="joingrid">
-      <div>
-        <h3 data-en="Open positions">연구원 모집</h3>
-        <div id="roles"></div>
-        <h3 data-en="How to apply">지원 절차</h3>
-        <ol class="steps" id="steps"></ol>
-        <div class="mail" id="recruit-mail"></div>
-        <h3 id="grad" data-en="Graduate study and collaboration">대학원 지원·공동연구</h3>
-        <p id="grad-text"></p>
-        <div class="mail" id="lab-mail"></div>
+  <section class="tint" id="join">
+    <div class="wrap">
+      <h2 data-en="Join us &amp; contact">지원 및 문의</h2>
+      <div class="joingrid">
+        <div>
+          <h3 data-en="Open positions">연구원 모집</h3>
+          <div id="roles"></div>
+        </div>
+        <div>
+          <h3 data-en="How to apply">지원 절차</h3>
+          <ol class="steps" id="steps"></ol>
+          <div class="mail" id="recruit-mail"></div>
+          <h3 id="grad" data-en="Graduate study and collaboration">대학원 지원·공동연구</h3>
+          <p id="grad-text"></p>
+          <div class="mail" id="lab-mail"></div>
+        </div>
       </div>
-      <form id="form">
-        <h3 data-en="Send a message">문의하기</h3>
-        <label><span data-en="Subject">문의 종류</span>
-          <select name="type" id="form-type"></select></label>
-        <label><span data-en="Name">이름</span>
-          <input name="name" required autocomplete="name"></label>
-        <label><span data-en="Message">내용</span>
-          <textarea name="body" rows="7" required></textarea></label>
-        <button class="btn solid" type="submit" data-en="Write email">메일 쓰기</button>
-        <p class="hint" id="form-hint" aria-live="polite" data-en="This opens your mail app. Check the message and send it from there.">메일 앱이 열립니다. 내용을 확인하고 보내 주세요.</p>
-      </form>
-    </div>
-    <div class="place">
-      <div>
-        <h3 data-en="Location">찾아오시는 길</h3>
-        <p id="address"></p>
-        <p class="maplinks" id="maplinks"></p>
-        <h3 data-en="Patient appointments">진료 예약</h3>
-        <p><span data-en="Please book through the">진료 상담과 예약은</span> <a href="https://www.samsunghospital.com/m/smc/reservation/common/doctorProfile.do?DR_NO=444" data-en="Samsung Medical Center website.">삼성서울병원 홈페이지</a><span data-en="">를 이용해 주세요.</span></p>
+      <div class="place">
+        <div>
+          <h3 data-en="Location">찾아오시는 길</h3>
+          <p id="address"></p>
+          <p class="maplinks" id="maplinks"></p>
+          <h3 data-en="Patient appointments">진료 예약</h3>
+          <p><span data-en="Please book through the">진료 상담과 예약은</span> <a href="https://www.samsunghospital.com/m/smc/reservation/common/doctorProfile.do?DR_NO=444" data-en="Samsung Medical Center website.">삼성서울병원 홈페이지</a><span data-en="">를 이용해 주세요.</span></p>
+        </div>
+        <iframe id="map" loading="lazy" referrerpolicy="no-referrer" title="지도"></iframe>
       </div>
-      <iframe id="map" loading="lazy" referrerpolicy="no-referrer" title="지도"></iframe>
     </div>
   </section>
 </main>
@@ -144,8 +121,23 @@
   </div>
 </footer>
 
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <img id="viewer-img" alt="">
+  <div class="caption">
+    <h3 id="viewer-title"></h3>
+    <p id="viewer-text"></p>
+  </div>
+  <div class="controls">
+    <button id="viewer-prev" type="button" data-en="Previous">이전</button>
+    <span id="viewer-count" aria-live="polite"></span>
+    <button id="viewer-next" type="button" data-en="Next">다음</button>
+    <button id="viewer-close" type="button" data-en="Close">닫기</button>
+  </div>
+</dialog>
+
 <script src="data.js"></script>
 <script src="papers.js"></script>
+<script src="photos.js"></script>
 <script src="cells.js"></script>
 <script src="app.js"></script>
 </body>
