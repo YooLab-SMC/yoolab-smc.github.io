@@ -59,6 +59,10 @@ for (const t of LAB.topics) {
   row.append(el("h3", t.name), el("p", t.text), side);
   $("topics").append(row);
 }
+if (LAB.ongoing.length) {
+  $("ongoing").hidden = false;
+  LAB.ongoing.forEach(o => { const li = el("li", o.text); if (o.status) li.append(" ", el("span", o.status)); $("ongoing-list").append(li); });
+}
 
 /* 구성원 */
 {
