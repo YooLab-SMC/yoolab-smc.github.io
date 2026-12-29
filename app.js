@@ -78,7 +78,7 @@ function render() {
     el("h4", {}, t(r.name), el("span", { className: r.open ? "open" : "" }, r.open ? L("모집 중", "Open") : L("추후 모집", "Opening later"))),
     el("p", {}, t(r.text)))));
   $("steps").replaceChildren(...j.steps.map(s => el("li", {}, t(s))));
-  $("grad-text").textContent = t(j.graduate);
+  $("collab-text").textContent = t(j.collaboration);
   mailRow($("recruit-mail"), LAB.recruitEmail); mailRow($("lab-mail"), LAB.email);
   $("nav").setAttribute("aria-label", L("주 메뉴", "Main menu"));
   $("years").setAttribute("aria-label", L("연도", "Year"));

@@ -13,7 +13,7 @@ const LAB = {
             en: "Research on childhood blood cancers and immune diseases" },
   affiliation: { ko: "성균관대학교 삼성융합의과학원 융합의과학과\n삼성서울병원 소아청소년과",
                  en: "Department of Health Sciences and Technology, SAIHST, Sungkyunkwan University\nDepartment of Pediatrics, Samsung Medical Center" },
-  email: "hema2170@skku.edu",            // 대학원 지원·공동연구 문의
+  email: "hema2170@skku.edu",            // 공동연구 문의
   recruitEmail: "sk22747.lee@sbri.co.kr",  // 연구원 지원
 
   /* ── 논문 주제 (papers.js의 topic과 같은 이름) ── */
@@ -156,7 +156,7 @@ const LAB = {
     // open: 모집 중이면 true, 아니면 false
     roles: [
       { open: true, name: { ko: "Wet Lab 연구원", en: "Wet lab researcher" },
-        text: { ko: "세포·분자 실험 등 실험실 연구를 담당합니다.", en: "Cell and molecular laboratory work." } },
+        text: { ko: "세포·분자 실험 등 실험실 연구를 담당합니다. 성균관대학교 융합의과학과 대학원 진학을 희망하는 분도 지원할 수 있습니다. 이력서에 희망 과정을 함께 적어 주세요.", en: "Cell and molecular laboratory work. Applicants who plan to enter graduate school at the Department of Health Sciences and Technology, SAIHST, Sungkyunkwan University are also welcome. Please state the intended degree program in your CV." } },
       { open: false, name: { ko: "CRC(임상연구코디네이터)", en: "Clinical research coordinator (CRC)" },
         text: { ko: "소아 혈액암, 세포치료, 희귀질환 임상연구에서 대상자 동의서와 연구 자료를 관리합니다. 간호사 등 의료인만 지원할 수 있습니다.", en: "Manages consent forms and study data for clinical studies in childhood blood cancers, cell therapy and rare diseases. Open only to licensed health professionals such as nurses." } }
     ],
@@ -165,8 +165,8 @@ const LAB = {
       { ko: "이력서(연구·실험 경험 포함), 관심 있는 연구 주제, 시작 가능 시기를 아래 이메일로 보내 주세요.", en: "Email your CV with research experience, topics of interest and available start date to the address below." },
       { ko: "서류 검토 후 면담 일정을 알려 드립니다.", en: "We read your documents and contact you about an interview." }
     ],
-    graduate: { ko: "대학원 지원은 이력서와 희망 과정을, 공동연구는 제안 내용을 아래 이메일로 보내 주세요.",
-                en: "For graduate study, send your CV and intended degree program to the address below. For collaboration, send your proposal to the same address." }
+    collaboration: { ko: "공동연구 제안 내용을 아래 이메일로 보내 주세요.",
+                     en: "Please send your proposal to the address below." }
   },
 
   address: {

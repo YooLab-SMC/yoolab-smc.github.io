@@ -130,7 +130,7 @@ input,select,textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;
 .joingrid>div>h3:not(:first-child){margin-top:40px}
 .role{padding:16px 0;border-bottom:1px solid #c9d2dc}
 .role p{margin-top:4px}
-#grad-text,#address,footer p{margin-top:8px}
+#collab-text,#address,footer p{margin-top:8px}
 .role h4{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:18px}
 .role h4 span{font-size:15px;color:var(--slate);font-weight:600}
 .role h4 .open{color:var(--open)}
