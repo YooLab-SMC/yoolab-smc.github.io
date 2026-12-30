@@ -49,11 +49,11 @@ function render() {
   const KINDS = [["lead", L("연구실이 주도한 연구", "Led by our lab")], ["joint", L("교수진이 공동저자로 참여한 연구", "Co-authored by our professors")], ["outside", L("외부 자료", "Outside sources")]];
   $("videos").hidden = $("videos-link").hidden = !VIDEOS.length;
   $("video-list").replaceChildren(...VIDEOS.map(v => el("article", {},
-    el("video", { controls: true, preload: "none", playsInline: true, poster: "videos/" + v.poster, src: "videos/" + v.file, "aria-label": t(v.title),
+    el("video", { controls: true, preload: "none", playsInline: true, poster: "videos/" + t(v.poster), src: "videos/" + t(v.file), "aria-label": t(v.title),
       onplay: e => document.querySelectorAll("#video-list video").forEach(x => { if (x !== e.target) x.pause(); }) }),
-    el("h3", {}, t(v.title)), el("p", {}, t(v.text)), el("p", { className: "meta" }, L(`${v.time} · AI 음성 내레이션, 한국어 자막`, `${v.time} · AI-generated voice, Korean subtitles`)),
+    el("h3", {}, t(v.title)), el("p", {}, t(v.text)), el("p", { className: "meta" }, L(`${t(v.time)} · AI 음성 내레이션, 한국어 자막`, `${t(v.time)} · AI-generated voice, English subtitles`)),
     el("details", {}, el("summary", {}, L("참고문헌", "References")), ...KINDS.map(([k, name]) => [name, v.refs.filter(r => REF[r].kind === k)]).filter(x => x[1].length)
-      .flatMap(([name, list]) => [el("h4", {}, name), el("ul", {}, ...list.map(r => el("li", {}, REF[r].text + " ", el("a", { href: REF[r].url }, REF[r].url.includes("doi.org") ? "DOI" : L("자료 보기", "Source")))))])))));
+      .flatMap(([name, list]) => [el("h4", {}, name), el("ul", {}, ...list.map(r => el("li", {}, t(REF[r].text) + " ", el("a", { href: REF[r].url }, REF[r].url.includes("doi.org") ? "DOI" : L("자료 보기", "Source")))))])))));
 
   const [before, after = ""] = t(LAB.pubNote).split("{links}");
   const authors = LAB.pis.filter(p => p.pubName), lists = authors.map(p => [p, p.links.find(l => l[0] === "ScholarWorks")?.[1]]).filter(x => x[1]);
