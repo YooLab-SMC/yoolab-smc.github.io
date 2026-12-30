@@ -91,7 +91,7 @@ const LAB = {
     ]
   }, {
     name: { ko: "주희영", en: "Hee Young Ju, MD, PhD" },
-    role: { ko: "연구책임자, 임상부교수 · Hee Young Ju, MD, PhD", en: "Principal investigator, Clinical Associate Professor" },
+    role: { ko: "연구책임자, 부교수 · Hee Young Ju, MD, PhD", en: "Principal investigator, Associate Professor" },
     email: "hyju320@gmail.com",
     pubName: "Ju HY",
     photo: "images/ju-heeyoung.jpg",
@@ -103,9 +103,7 @@ const LAB = {
     ],
     history: [
       { title: { ko: "경력", en: "Appointments" }, items: [
-        ["2025.03~현재", { ko: "삼성서울병원 소아청소년과 전임대우임상부교수", en: "Clinical Associate Professor, Department of Pediatrics, Samsung Medical Center" }],
-        ["2022.03~2025.02", { ko: "삼성서울병원 소아청소년과 임상조교수", en: "Clinical Assistant Professor, same department" }],
-        ["2018.10~2022.02", { ko: "삼성서울병원 소아청소년과 입원전담교수", en: "Hospitalist, same department" }]
+        ["", { ko: "삼성서울병원 소아청소년과 부교수", en: "Associate Professor, Department of Pediatrics, Samsung Medical Center" }]
       ] },
       { title: { ko: "학력", en: "Education" }, items: [
         ["2021.02", { ko: "서울대학교 의과대학 대학원 박사", en: "PhD, Seoul National University College of Medicine" }],

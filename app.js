@@ -73,7 +73,7 @@ function render() {
       el("p", {}, p.email ? el("a", { href: "mailto:" + p.email }, p.email) : todo("이메일", "Email")),
       el("p", { className: "links" }, ...p.links.map(([s, u]) => el("a", { href: u }, s)))),
     el("div", {}, ...p.history.flatMap(h => [el("h4", {}, t(h.title)),
-      el("dl", {}, ...h.items.flatMap(([d, s]) => [el("dt", {}, lang === "en" ? d.replace("현재", "present") : d), el("dd", {}, t(s))]))])))));
+      el("dl", {}, ...h.items.flatMap(([d, s]) => !d ? [el("dd", { className: "wide" }, t(s))] : [el("dt", {}, lang === "en" ? d.replace("현재", "present") : d), el("dd", {}, t(s))]))])))));
   $("members").replaceChildren(...LAB.members.map(g => el("div", { className: "group" }, el("h3", {}, t(g.group)),
     el("div", { className: "members" }, ...g.people.map(m => el("article", {},
       m.photo ? el("img", { className: "face", src: m.photo, alt: t(m.name), loading: "lazy" }) : el("span", { className: "face" }),
